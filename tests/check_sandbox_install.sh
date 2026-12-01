@@ -28,7 +28,7 @@ done
 for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-triager oro-judge oro-distiller oro-critic; do
   [ -e "$SB/.claude/agents/$agent.md" ] || fail "agent $agent missing"
 done
-for cmd in ship dev fix loop-manager loop-worker address-review; do
+for cmd in ship dev fix loop-manager loop-worker babysit; do
   [ -e "$SB/.claude/commands/$cmd.md" ] || fail "command $cmd missing"
 done
 [ -e "$SB/.claude/memory-protocol.md" ] || fail "memory-protocol.md missing"
@@ -58,7 +58,7 @@ HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" --uninstall >/dev/null
 [ ! -e "$SB/.claude/dev-resume-guard.sh" ] || fail "uninstall left resume guard"
 [ ! -e "$SB/.claude/goal-stop.sh" ] || fail "goal-stop.sh not removed"
 [ ! -e "$SB/.claude/guard-edits.sh" ] || fail "guard-edits.sh not removed"
-[ ! -e "$SB/.claude/commands/address-review.md" ] || fail "address-review command not removed"
+[ ! -e "$SB/.claude/commands/babysit.md" ] || fail "babysit command not removed"
 command -v jq >/dev/null && {
   [ "$(jq -r '[.hooks[]?[]?.hooks[]?.command] | length' "$SB/.claude/settings.json")" = "0" ] || fail "uninstall left hook entries"
   jq -e '[.hooks.Stop[]?.hooks[]?.command] | any(test("goal-stop.sh")) | not' "$SB/.claude/settings.json" >/dev/null || fail "Stop hook not removed"

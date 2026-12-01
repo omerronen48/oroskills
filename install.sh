@@ -24,8 +24,8 @@ LOOP_AGENTS=(oro-triager)
 LOOP_COMMANDS=(loop-manager loop-worker)
 # The fix pipeline (batch of small fixes) ships as a slash command reusing the ship agents.
 FIX_COMMANDS=(fix)
-# The review pipeline (post-PR feedback) also reuses the ship agents.
-REVIEW_COMMANDS=(address-review)
+# The review pipeline (post-PR babysitting) also reuses the ship agents.
+REVIEW_COMMANDS=(babysit)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SCOPE="global"
@@ -320,6 +320,8 @@ for command in "${FIX_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/fix-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
 
+# /address-review was replaced by /babysit: drop the link an older install left.
+rm -f "$COMMANDS_DIR/address-review.md"
 for command in "${REVIEW_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/review-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
@@ -375,5 +377,5 @@ else
   install_ponytail
 
   echo
-  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/ship, /fix, /dev, /loop-manager, /loop-worker, /address-review), caveman default, and ponytail."
+  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/ship, /fix, /dev, /loop-manager, /loop-worker, /babysit), caveman default, and ponytail."
 fi

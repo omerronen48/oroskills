@@ -21,4 +21,4 @@ Execute these stages in order. Do not skip ahead. After each stage, confirm the 
 8. On SHIP: run mutate-check (§2 step 3: skipped for a small, non-risky diff; the test author is oro-tester in strengthen mode).
 9. Run Climb (§5: skipped for a small non-UI diff unless `--climb` was passed); commit any climb changes.
 10. Run Distill (§6): the history line always; the distiller only when the run produced findings or corrections — then show me the proposals to approve. `rm -f .loop/active`.
-Report the final verdict, climb score (if Climb ran), any `[reward-hack]` findings, lessons added and proposals. Do not merge anything. Leave the branch for my review.
+Report the final verdict, climb score (if Climb ran), any `[reward-hack]` findings, lessons added and proposals. Do not merge anything. Leave the branch for my review. If a PR is open for this branch (or I ask for one), finish with `/babysit <PR>`.

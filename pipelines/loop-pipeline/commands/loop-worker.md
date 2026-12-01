@@ -13,7 +13,7 @@ Supported flags: `--dry-run` (preview selected issue and intended actions; no cl
 
 - **JOB:** take one `agent:ready`+`risk:low` issue and produce one reviewed pull request.
 - **INPUTS:** open issues (number, title, body, labels) via `gh`; the ship pipeline's review verdict.
-- **ALLOWED:** add/remove labels, comment on issues, create branches/worktrees, commit, push, create PRs.
+- **ALLOWED:** add/remove labels, comment on issues, create branches/worktrees, commit, push, create PRs, and babysit its own PRs (reply to and resolve review threads, push fixes).
 - **FORBIDDEN:** never merge a PR — a human merge is the gate. Never act on anything above `risk:low`.
 - **OUTPUT:** on SHIP, one PR on branch `agent/issue-<n>` + a link comment; otherwise the issue routed to `needs:human` with the blocker.
 - **EVALUATION:** exactly one PR per ready issue; a re-run opens no duplicate; failed/blocked issues never produce a PR.
@@ -25,6 +25,8 @@ Supported flags: `--dry-run` (preview selected issue and intended actions; no cl
 2. **Preflight:** run `gh auth status` to verify authentication; confirm repo context with `gh repo view`; verify the working tree is clean enough to add a worktree (`git status --porcelain`). On any failure: STOP and report the error; change nothing.
 
 3. **Bootstrap claim label (idempotent):** run `gh label create "agent:in-progress" --color "0075ca" --description "Claimed by a Worker loop"` — ignore "already exists" errors.
+
+3b. **Babysit open agent PRs first:** for every open PR whose head branch is `agent/issue-*`, run `/babysit <PR> --once` (one tick; skipped under `--dry-run`). Each scheduled Worker run is thus a babysit tick; `/babysit` itself notifies when a PR is ready for the merge decision.
 
 4. **Select one issue:** run `gh issue list --state open --label "agent:ready" --label "risk:low" --json number,title,body,labels` to get candidates. Drop any issue that already carries `agent:in-progress`. Drop any issue that already has an open PR targeting its branch (check via `gh pr list --head "agent/issue-<n>" --state open`). Take the first remaining issue. If none qualify: report "no eligible issues" and stop.
 

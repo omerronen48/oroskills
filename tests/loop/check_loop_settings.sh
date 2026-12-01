@@ -9,5 +9,6 @@ import json,sys
 d=json.load(open('$f'))
 deny=d.get('permissions',{}).get('deny',[])
 assert 'Bash(gh pr merge)' in deny, 'deny must contain Bash(gh pr merge)'
+assert 'Bash(gh api *merge*)' in deny, 'deny must block merging through gh api'
 " || { echo "FAIL: invalid JSON or missing deny rule"; exit 1; }
 echo "PASS"

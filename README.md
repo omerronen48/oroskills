@@ -19,7 +19,7 @@ Flags:
 | `--force` | Overwrite same-named skills/agents (and an existing statusline) |
 | `--refresh` | Re-link new files + re-copy hook scripts (skips statusline); used by the post-merge hook |
 
-What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/ship` `/fix` `/dev` `/loop-manager` `/loop-worker` `/address-review` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
+What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/ship` `/fix` `/dev` `/loop-manager` `/loop-worker` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
 
 - **Changes apply live** — symlinked files take effect with no reinstall. A `post-merge` git hook re-runs `install.sh --refresh` on every `git pull` to wire newly-added files (skips statusline; won't clobber a non-oroskills hook).
 - Verify: `ls ~/.claude/skills/` and `ls ~/.claude/commands/`, then restart Claude Code.
@@ -76,9 +76,9 @@ Emoji bar installed and wired into `settings.json`:
 | Feature worth a spec + plan | chain: `brainstorming-time` → `writing-plans-time` → `executing-plan-time` | worktree, parallel waves, TDD-before-commit, per-task review |
 | New project / multi-feature roadmap | `project-time`, then `/dev` | roadmap loop; `--auto` for unattended runs |
 | Autonomous issue-driven runs | `/loop-manager` + `/loop-worker` | triage labels, worktree, PR-only |
-| Open PR has red CI / review comments | `/address-review` | punch list from checks+comments, fix on the PR branch, push |
+| Open PR has red CI / review comments | `/babysit` (runs automatically after every pipeline PR) | loops until bots are quiet + CI green: fix-and-push or push back, then notifies you |
 
-Every door stops before merge — a human merges, always.
+Every door stops before merge — a human merges, always. Every PR a pipeline opens is then handed to `/babysit`, which works the review feedback until the PR is quiet and notifies you for that decision.
 
 ### `/ship` — single feature, one sitting
 
@@ -102,13 +102,14 @@ Every door stops before merge — a human merges, always.
 - **Single-bug mode:** a blurb that is one bug runs the loop once with repro-first discipline — failing test → fix → pass; no critic, no roadmap gate.
 - Each fix lands on its own stacked branch (`fix/N-<slug>`). Any red **halts** the loop; nothing merges.
 
-### `/address-review` — post-PR feedback
+### `/babysit` — post-PR loop
 
-`/address-review [PR]` picks up where every other door stops. It pulls failing CI checks (`gh pr checks` + failed-run logs), unresolved review comments, and merge conflicts into a punch list (`.review/feedback.md`), fixes each on the PR branch via `oro-coder` (one commit per item; `oro-tester` strengthens the tests when `mutate-check.sh` shows a behavior change is unpinned), runs one `oro-reviewer` pass over the session diff, and pushes.
+`/babysit [PR ...]` is the last step of every pipeline that opens a PR (and can be run by hand on any PR). Unattended, it loops over new review comments from anyone — humans and bots such as CodeRabbit — plus failing CI checks and conflicts. For each item it thinks first, then either fixes it (one commit per item, test-first for behavior changes), replies with a reasoned push-back, or parks it for you.
 
-- Ambiguous review comments are parked `needs-owner-input` — it never guesses a reviewer's intent.
-- Plain push only; force-push (after a conflict rebase) requires explicit confirmation. Never merges, never resolves threads.
-- Re-invoking skips items already `done`.
+- Wakes on PR events in Claude cloud sessions; polls every 5 minutes elsewhere. `--once` runs a single tick.
+- Replies on every thread and resolves the ones it fixed. Posts `@coderabbitai review` only when CodeRabbit skipped a re-review for 10 minutes after a fix push.
+- Parks (never acts on): requests reaching outside the PR (secrets, CI config, unrelated files, scope), a point it already pushed back on once, anything needing a force-push, ambiguous comments.
+- Done = no unhandled comments, CI green, bots quiet on the head commit → push notification + PR summary comment for your merge decision. Never merges.
 
 ### `/dev` — continuous chain loop
 
@@ -161,7 +162,7 @@ Every pipeline (`/dev`, `/ship`, `/fix`, `/loop-worker`) runs on one shared loop
 - **Factory files:** each project gets committed `.factory/checks` (commands that must pass on every change), `.factory/run.md` (launch, logs, smoke, browser via `agent-browser`) and a pre-push hook, created on first run by `/dev`, `/ship` or `/fix`.
 - **Outer loop (pre-push):** the hook (`pre-push-hook.sh`) runs `factory-check.sh` on every push — deterministic, no API key, no CI; `executing-plan-time` does not repeat those checks after the push. `mutate-check.sh` stays in-session (kernel §2).
 - **Severity:** review findings are tagged `[P0]`–`[P3]`; only P0–P2 (and reward hacks) trigger a retry. A coder may `REJECT:` a P2 with a reason; the next blind reviewer drops or re-raises it.
-- **Self-improvement (automatic):** at the end of any run with findings, the distiller reads that run's findings, the run history (`.dev/memory/history.jsonl`, one line per run) and human PR comments recorded by `/address-review` (`.dev/memory/human-feedback.md`); `lessons-for.sh` feeds the resulting lessons to the next coder. Nothing needs to be run by hand.
+- **Self-improvement (automatic):** at the end of any run with findings, the distiller reads that run's findings, the run history (`.dev/memory/history.jsonl`, one line per run) and human PR comments recorded by `/babysit` (`.dev/memory/human-feedback.md`); `lessons-for.sh` feeds the resulting lessons to the next coder. Nothing needs to be run by hand.
 - **Headless:** `/loop-worker --headless` never asks and ends with `LOOP-WORKER: <issue|none> <SHIP|needs:human|no-eligible>`; schedule `/loop-manager` + `/loop-worker --headless` as a `/schedule` routine.
 
 `.loop/` lives in your project and should be git-ignored.
@@ -207,7 +208,7 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
   fix-pipeline/
     commands/  fix.md          # reuses ship-pipeline's oro-coder/tester/reviewer
   review-pipeline/
-    commands/  address-review.md  # post-PR lane; reuses ship-pipeline's agents
+    commands/  babysit.md      # post-PR lane; reuses ship-pipeline's agents
   dev-pipeline/
     agents/    oro-implementer.md  oro-task-reviewer.md  oro-phase-executor.md
                oro-critic.md  oro-judge.md  oro-distiller.md   # loop-kernel agents
