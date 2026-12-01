@@ -9,7 +9,7 @@ on a schedule and to recover when it halts.
 - Repo is a git repository with a seeded `progress.md` (run `/dev --import <roadmap>` once, or
   let a prior `/dev` seed it).
 - `gh` authenticated so the executor can open PRs.
-- The deny-merge template `pipelines/loop-pipeline/loop-settings.json` merged into the repo's
+- The deny-merge template `pipelines/dev-pipeline/no-merge-settings.json` merged into the repo's
   `.claude/settings.json`, so an unattended run can never `gh pr merge`.
 
 ## Preflight (before leaving it unattended)
@@ -68,7 +68,7 @@ When the loop halts, a phase is `blocked` and the fork is recorded in `.dev/memo
 - Autonomous brainstorming self-approves specs: review the audit trail before trusting a long
   unattended run. The no-merge gate is your backstop — nothing reaches `main` without you.
 - Cloud `/schedule` routines are possible but the cloud env must clone the repo and provide
-  graphify + the test runner (same research-preview caveat as the loop-pipeline). Local
+  graphify + the test runner. Local
   scheduling is the supported default.
 - Quota interruptions are not caught mid-run: a run that hits the usage limit dies where it
   stands. The resume guard (below) relaunches it once the exhausted window resets.
