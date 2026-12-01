@@ -20,7 +20,7 @@ Also read `.dev/memory/design.md` if present (it is outside the standard read ch
 
 Your dispatcher gives you a plan path, memory pointers, and a phase id.
 
-Invoke the `executing-plan-time` skill on that plan. It handles worktree setup, overlap analysis, parallel oro-tester/oro-implementer/oro-task-reviewer dispatch, TDD, per-task review, opening the PR, and post-PR verification.
+Invoke the `executing-plan-time` skill on that plan. It handles worktree setup, overlap analysis, parallel oro-tester/oro-implementer/oro-task-reviewer dispatch, TDD, per-task review, opening the PR, and post-PR verification. Its Phase 6 (babysit) is not yours: put the PR number(s) in your summary and the `/dev` orchestrator babysits them.
 
 If the `Skill` tool is not available to subagents in this harness, instead follow executing-plan-time's checklist inline: read `~/.claude/skills/executing-plan-time/SKILL.md` and follow it step by step.
 

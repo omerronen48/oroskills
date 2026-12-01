@@ -36,6 +36,10 @@ Create a TodoWrite todo for each item and complete them in order:
 8. **Write the plan file** — manifest first, then waves, then tasks
 9. **Execution handoff** — offer parallel (default if >1 task in any wave) or sequential execution
 
+## Code Mode (when active)
+
+If the session has Code Mode (a tool that runs a script which itself calls other tools), run each multi-call read-only step as **one script** that returns only the distilled result, instead of one tool call per turn: the manifest research (per file: functions defined, callers, callees) and the per-task touch-set / call-set computation behind the wave split. Single lookups, edits and anything that needs judgment between calls stay normal tool calls. Without Code Mode the skill runs unchanged.
+
 ## Graphify Integration (Required)
 
 This is what makes the plan trustworthy — the file list reflects the real graph, not a guess.

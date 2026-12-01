@@ -1,11 +1,11 @@
 ---
 name: executing-plan-time
-description: "Use when executing an approved implementation plan end-to-end: worktree isolation, overlap-gated parallel waves, TDD-before-commit, per-task review, PR opened right after review with goal verification after (fixes go into the PRs)."
+description: "Use when executing an approved implementation plan end-to-end: worktree isolation, overlap-gated parallel waves, TDD-before-commit, per-task review, PR opened right after review with goal verification after (fixes go into the PRs), then /babysit until the PR is quiet."
 ---
 
 # Direct Executing Plans
 
-One skill that runs an approved plan to done: worktree, parallel waves, tests-first TDD, per-task review, PR and post-PR verification in a single runner.
+One skill that runs an approved plan to done: worktree, parallel waves, tests-first TDD, per-task review, PR, post-PR verification and babysitting in a single runner.
 
 **Announce at start:** "I'm using the executing-plan-time skill to run the plan."
 
@@ -39,6 +39,7 @@ Create a TodoWrite todo for each phase. Each phase has its own internal steps.
 3. **Wave loop** — for each wave: dispatch parallel `oro-implementer` agents, await all; per task run the combined review (dispatch the `oro-task-reviewer` agent), fix loop if needed; verify the wave; mark tasks done
 4. **Open the PR** — as soon as every task has passed review: branch-integrity precheck, push, open the PR (body says full verification is pending). Never merge.
 5. **Post-PR verification** — goal done-criteria + spec coverage on the pushed branch (the pre-push hook already ran `.factory/checks`); every failure is fixed test-first and pushed to the PR it belongs to (an earlier stacked PR if the bug lives there); post the result as a PR comment
+6. **Babysit** — run `/babysit <PR>` until the PR is quiet and the user is notified for the merge decision
 
 ---
 
@@ -133,6 +134,17 @@ Wave 2 overlap check:
 ## Phase 3: Wave Loop
 
 For each wave, in order:
+
+### 3.0 Wave runner: Workflow script when available
+
+If the `Workflow` tool is available, run a multi-task wave as **one Workflow script** instead of hand-dispatching each stage from main (this skill's instruction is the opt-in; load the `workflow-authoring` skill first for the script API). The script only moves the orchestration out of main's turns — every rule in 3.1–3.4 still holds:
+
+- One pipeline per task, all tasks of the wave in parallel: `oro-tester` (plan-test) → `oro-implementer` → `oro-task-reviewer`, each run as the **named agent** with exactly the context slots listed in 3.1 / 3.4. If the script API cannot run a named agent, do not use Workflow.
+- The tester stage returns its red output plus whether it is red because the behavior is missing; the script stops that task's pipeline otherwise. The tester's prompt carries the exact lock commands from 3.1 and runs them after its commit.
+- Reviewer `FAIL` → the script re-runs a fresh implementer with the findings, max 3 attempts (attempt 3 on opus), then marks the task escalated.
+- The script returns per task: red log, green log, commit SHAs, reviewer verdict. Main still does the worktree creation before the script, and the artifact check (3.2), cherry-pick integration and wave verification (3.4) after it.
+
+Single-task waves and sessions without `Workflow` use the Agent dispatch below.
 
 ### 3.1 Dispatch parallel oro-implementer subagents
 
@@ -250,9 +262,24 @@ When verification is green, run **loop-kernel §2 step 3 (mutate-check)** over t
 
 Post the result as a PR comment (`gh pr comment`): each check with pass/fail and counts, fixes pushed (SHAs, which PR), anything environmental. Update the PR body's "pending" line to the result. State the result explicitly — no "it should be working".
 
-Merging stays the user's call: never merge; offer it only after verification is green.
+Merging stays the user's call: never merge.
 
 ---
+
+## Phase 6: Babysit
+
+Always the last step, once Phase 5 has posted its result (a Phase 5 `ESCALATE` does not skip it):
+
+- **Interactive / main session:** invoke `/babysit <PR>` (every PR of the stack in one invocation). It loops — PR events in cloud sessions, a 5-minute poll elsewhere — fixing or pushing back on every new comment and failing check until the PR is quiet, then notifies the user for the merge decision. Do not remove the worktree before babysit is done; it works there.
+- **Inside `oro-phase-executor`:** do not loop in the subagent. Return the PR number(s) in the summary; the `/dev` orchestrator babysits them.
+
+No PR was opened (no `gh` auth) → skip this phase and say so.
+
+---
+
+## Code Mode (when active)
+
+If the session has Code Mode (a tool that runs a script which itself calls other tools), run each multi-call read-only step as **one script** that returns only the distilled result, instead of one tool call per turn: the pre-flight checks, the graphify context for every task of a wave, the Phase 2 pair-by-pair overlap matrix, the wave verification commands, and the Phase 5 checks. Single lookups, edits and anything that needs judgment between calls stay normal tool calls. Without Code Mode the skill runs unchanged.
 
 ## Ponytail Integration (Required)
 
@@ -337,5 +364,6 @@ When dispatched by `oro-phase-executor` under `/dev --auto`, never wait for a us
 - **Plan-test not red for the right reason after one re-dispatch:** return an `ESCALATE:` block (the plan's test is likely wrong; that is a planning decision).
 - **Review cap hit (§3.4) / verification cap hit (Phase 5):** return an `ESCALATE:` block naming the task and last findings (the PR stays open; say so in a PR comment).
 - **Open the PR (Phase 4):** as soon as all tasks pass review, run the branch-integrity precheck, push, and open the PR if `gh` is authenticated; otherwise leave the branch. Then run Phase 5 and fix failures into the PRs. Never merge.
+- **Babysit (Phase 6):** return the PR number(s); the `/dev` orchestrator runs `/babysit`.
 - Distill proposals are listed in the summary, not applied.
 This section is inert when the skill runs interactively.

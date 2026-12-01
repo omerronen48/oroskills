@@ -33,6 +33,10 @@ Create a TodoWrite todo for each item and complete them in order:
 8. **One user gate** — present the mind map and the spec file together; ask for approval or changes to either; loop until approved
 9. **Hand off to writing-plans-time** — invoke `writing-plans-time` to produce the implementation plan; do not invoke any implementation skill directly
 
+## Code Mode (when active)
+
+If the session has Code Mode (a tool that runs a script which itself calls other tools), run each multi-call read-only step as **one script** that returns only the distilled result, instead of one tool call per turn: the context sweep (all graphify queries, `.dev/memory/` reads and the file excerpts they point at). Single lookups, edits and anything that needs judgment between calls stay normal tool calls. Without Code Mode the skill runs unchanged.
+
 ## Graphify Integration (Required)
 
 This is what makes the skill "direct": you read the codebase through the graph, not by opening files one at a time.
