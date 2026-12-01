@@ -1,8 +1,8 @@
-# tests/loop/check_loop_settings.sh
+# tests/dev/check_no_merge_settings.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-f="$ROOT/pipelines/loop-pipeline/loop-settings.json"
-test -f "$f" || { echo "FAIL: loop-settings.json missing"; exit 1; }
+f="$ROOT/pipelines/dev-pipeline/no-merge-settings.json"
+test -f "$f" || { echo "FAIL: no-merge-settings.json missing"; exit 1; }
 # Valid JSON AND denies gh pr merge.
 python3 -c "
 import json,sys

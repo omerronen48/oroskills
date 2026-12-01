@@ -19,9 +19,9 @@ COMMANDS=(ship)
 # The dev pipeline also ships as agents + a slash command.
 DEV_AGENTS=(oro-implementer oro-task-reviewer oro-phase-executor oro-judge oro-distiller oro-critic)
 DEV_COMMANDS=(dev)
-# The loop pipeline (autonomous agent loops) also ships as agents + slash commands.
-LOOP_AGENTS=(oro-triager)
-LOOP_COMMANDS=(loop-manager loop-worker)
+# Retired items: removed from an older install on every install/refresh/uninstall.
+RETIRED_AGENTS=(oro-triager)
+RETIRED_COMMANDS=(loop-manager loop-worker address-review)
 # The fix pipeline (batch of small fixes) ships as a slash command reusing the ship agents.
 FIX_COMMANDS=(fix)
 # The review pipeline (post-PR babysitting) also reuses the ship agents.
@@ -231,8 +231,8 @@ uninstall() {
   echo "Uninstalling oroskills from $BASE_DIR"
   local item tmp
   for item in "${SKILLS[@]}"; do rm -rf "$SKILLS_DIR/$item"; done
-  for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${LOOP_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
-  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${LOOP_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
+  for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
+  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
   rm -f "$HOOK_DEST" "$STATE_DEST" "$GOAL_STOP_DEST" "$GUARD_DEST" "$BASE_DIR/memory-protocol.md" "$MODE_FILE"
   rm -f "$BASE_DIR/dev-resume-guard.sh" "$BASE_DIR/dev-auto-repos" "$BASE_DIR/oro-usage.json"
   # Drop the resume-guard crontab line only if present (no-op otherwise, so a
@@ -308,20 +308,13 @@ cp "$SCRIPT_DIR/pipelines/dev-pipeline/dev-resume-guard.sh" "$BASE_DIR/dev-resum
 chmod +x "$BASE_DIR/dev-resume-guard.sh"
 echo "  + dev:resume-guard"
 
-for agent in "${LOOP_AGENTS[@]}"; do
-  install_item "$SCRIPT_DIR/pipelines/loop-pipeline/agents/$agent.md" "$AGENTS_DIR/$agent.md" "agent:$agent"
-done
-
-for command in "${LOOP_COMMANDS[@]}"; do
-  install_item "$SCRIPT_DIR/pipelines/loop-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
-done
+for agent in "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$agent.md"; done
+for command in "${RETIRED_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$command.md"; done
 
 for command in "${FIX_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/fix-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
 
-# /address-review was replaced by /babysit: drop the link an older install left.
-rm -f "$COMMANDS_DIR/address-review.md"
 for command in "${REVIEW_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/review-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
@@ -377,5 +370,5 @@ else
   install_ponytail
 
   echo
-  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/ship, /fix, /dev, /loop-manager, /loop-worker, /babysit), caveman default, and ponytail."
+  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/ship, /fix, /dev, /babysit), caveman default, and ponytail."
 fi

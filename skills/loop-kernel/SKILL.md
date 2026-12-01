@@ -1,6 +1,6 @@
 ---
 name: loop-kernel
-description: Shared loop contract for /dev, /ship, /fix and /loop-worker — goal file, rich metric + test-guard, blind held-out verifier, capped retry, final hill-climb, and a distiller that turns findings into lessons and proposed skill diffs. Not invoked directly; pipelines call its sections by name.
+description: Shared loop contract for /dev, /ship and /fix — goal file, rich metric + test-guard, blind held-out verifier, capped retry, final hill-climb, and a distiller that turns findings into lessons and proposed skill diffs. Not invoked directly; pipelines call its sections by name.
 ---
 
 # Loop kernel
@@ -57,7 +57,7 @@ On any red: factory-check exit ≠ 0, or any reviewer finding tagged [P0]–[P2]
 3. **Escalate the attempt:** attempt 2 = same model, new approach from the diagnosis. Attempt 3 = dispatch with the most capable model (`model: opus`) and require a structurally different approach than attempts 1-2.
 4. Re-run §2 and §3.
 5. **3 attempts per task total** (1 initial + 2 retries). When attempt 3 fails, stop that task.
-6. Cap hit or reviewer `BLOCK` (BLOCK skips retries): interactive → stop and show the user the last findings; `--auto` → append an `ESCALATE:` block (task, last findings) to `.dev/memory/escalations.md` (or `.loop/escalations.md` if no `.dev/`); loop-worker → `needs:human`.
+6. Cap hit or reviewer `BLOCK` (BLOCK skips retries): interactive → stop and show the user the last findings; `--auto` → append an `ESCALATE:` block (task, last findings) to `.dev/memory/escalations.md` (or `.loop/escalations.md` if no `.dev/`).
 7. When the user redirects or corrects anything mid-run, append it to `.loop/findings.md` as `- [user] <what they said>`.
 
 ## 5. Climb — final hill-climb (UI or large diffs, or `--climb`)
@@ -80,7 +80,7 @@ After all tasks pass, before finishing:
 First append one line of run history. `.loop/` is wiped per run, so history lives at `$MAIN/.dev/memory/history.jsonl` (`MAIN` as defined below; create the directory if missing). The distiller reads it on the next run that has findings, so patterns are caught across runs:
 `jq -nc --arg pipeline <ship|fix|dev> --arg goal "<first line of Goal>" --argjson attempts '<{"<task>":n,...}>' --argjson climb '[<score per round; [] when Climb was skipped>]' --argjson caps <n> --argjson hacks <count of [reward-hack] findings> --arg date "$(date -u +%FT%TZ)" '{date:$date,pipeline:$pipeline,goal:$goal,attempts:$attempts,climb:$climb,caps:$caps,reward_hacks:$hacks}' >> "$MAIN/.dev/memory/history.jsonl"`
 
-History holds run lines only. Runs often happen in a git worktree (/dev, /loop-worker, climb variants), which is removed afterwards, so the line is written to the **main checkout**: `MAIN="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"`. `/babysit` appends each human PR comment to `$MAIN/.dev/memory/human-feedback.md` as `- [human] <YYYY-MM-DD> PR#<n>: <summary> (<url>)`.
+History holds run lines only. Runs often happen in a git worktree (/dev, climb variants), which is removed afterwards, so the line is written to the **main checkout**: `MAIN="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"`. `/babysit` appends each human PR comment to `$MAIN/.dev/memory/human-feedback.md` as `- [human] <YYYY-MM-DD> PR#<n>: <summary> (<url>)`.
 
 Dispatch `oro-distiller` only when the run produced findings or user corrections (`.loop/findings.md` or an escalations file is non-empty). A clean run skips it: no dispatch, no approval prompt. Inputs: `.loop/findings.md`, `.loop/escalations.md` and `.dev/memory/escalations.md` (whichever exist), `$MAIN/.dev/memory/history.jsonl`, `$MAIN/.dev/memory/human-feedback.md` if it exists (empty it after the distiller returns, so each comment counts once), the target project's `.dev/memory/lessons.md` path, and the oroskills repo path (`readlink -f ~/.claude/skills/loop-kernel/..` → repo `skills/`; if not a symlink install, pass none and it skips proposals).
 - It appends/increments lessons and writes proposals to `.loop/proposals/*.diff`. It **never** applies a diff.
@@ -91,7 +91,7 @@ Dispatch `oro-distiller` only when the run produced findings or user corrections
 
 ## 7. Auto marker
 
-Unattended runs (`/dev --auto`, `/loop-worker`) `touch .loop/auto` after writing goal.md and `rm -f .loop/auto` on every orderly ending. While the marker and goal.md exist, the `goal-stop.sh` Stop hook refuses to let the session stop until done-criteria pass (gives up after 3 blocks, logging `ESCALATE:` to `.loop/escalations.md`). Interactive sessions are unaffected.
+Unattended runs (`/dev --auto`) `touch .loop/auto` after writing goal.md and `rm -f .loop/auto` on every orderly ending. While the marker and goal.md exist, the `goal-stop.sh` Stop hook refuses to let the session stop until done-criteria pass (gives up after 3 blocks, logging `ESCALATE:` to `.loop/escalations.md`). Interactive sessions are unaffected.
 
 ## 8. Integrity — no reward hacking, by construction
 

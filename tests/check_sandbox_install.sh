@@ -19,17 +19,24 @@ rm -rf "$SB/repo/.git"
 
 fail() { echo "FAIL: $1"; exit 1; }
 
+# Leftovers of retired commands/agents from an older install must be cleaned up.
+mkdir -p "$SB/.claude/commands" "$SB/.claude/agents"
+touch "$SB/.claude/commands/loop-worker.md" "$SB/.claude/commands/loop-manager.md" "$SB/.claude/commands/address-review.md" "$SB/.claude/agents/oro-triager.md"
+
 HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" >/dev/null
 HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" >/dev/null
 
 for skill in project-time brainstorming-time writing-plans-time executing-plan-time caveman loop-kernel; do
   [ -e "$SB/.claude/skills/$skill/SKILL.md" ] || fail "skill $skill missing"
 done
-for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-triager oro-judge oro-distiller oro-critic; do
+for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-judge oro-distiller oro-critic; do
   [ -e "$SB/.claude/agents/$agent.md" ] || fail "agent $agent missing"
 done
-for cmd in ship dev fix loop-manager loop-worker babysit; do
+for cmd in ship dev fix babysit; do
   [ -e "$SB/.claude/commands/$cmd.md" ] || fail "command $cmd missing"
+done
+for old in commands/loop-worker.md commands/loop-manager.md commands/address-review.md agents/oro-triager.md; do
+  [ ! -e "$SB/.claude/$old" ] || fail "retired $old not removed"
 done
 [ -e "$SB/.claude/memory-protocol.md" ] || fail "memory-protocol.md missing"
 [ -x "$SB/.claude/caveman-hook.sh" ] || fail "caveman-hook.sh missing"
