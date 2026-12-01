@@ -91,7 +91,7 @@ Every door stops before merge — a human merges, always. Every PR a pipeline op
 | **oro-coder** | sonnet | Makes the locked tests pass → `.pipeline/changes.md`. No scope creep, never edits tests. |
 | **oro-reviewer** | opus | Read-only `git diff` review → `VERDICT: SHIP / NEEDS WORK / BLOCK` |
 
-- Runs in order, pausing on open questions or test failures, **never merges** — leaves the branch for review.
+- Runs in order, pausing on open questions or test failures, **never merges** — on a SHIP verdict it pushes, opens the PR and hands it to `/babysit`.
 - ⚠️ Deliberate fast lane: **no worktree, no graphify** — but tests are written first and locked. For multi-phase work use `/dev`.
 
 ### `/fix` — bugs + batches of small fixes
@@ -100,7 +100,7 @@ Every door stops before merge — a human merges, always. Every PR a pipeline op
 
 - **Regression guard:** full test suite runs after every fix, so a later fix can't silently break an earlier one (a single fix is not re-run at the end).
 - **Single-bug mode:** a blurb that is one bug runs the loop once with repro-first discipline — failing test → fix → pass; no critic, no roadmap gate.
-- Each fix lands on its own stacked branch (`fix/N-<slug>`). Any red **halts** the loop; nothing merges.
+- Each fix lands on its own stacked branch (`fix/N-<slug>`). Any red **halts** the loop; nothing merges. When all fixes ship green it opens one stacked PR per fix and hands them to `/babysit`.
 
 ### `/babysit` — post-PR loop
 
