@@ -1,6 +1,6 @@
 ---
 name: loop-kernel
-description: Shared loop contract for /dev, /ship and /fix — goal file, rich metric + test-guard, blind held-out verifier, capped retry, final hill-climb, and a distiller that turns findings into lessons and proposed skill diffs. Not invoked directly; pipelines call its sections by name.
+description: Shared loop contract for /oro, /dev, /ship and /fix — goal file, rich metric + test-guard, blind held-out verifier, capped retry, final hill-climb, and a distiller that turns findings into lessons and proposed skill diffs. Not invoked directly; pipelines call its sections by name.
 ---
 
 # Loop kernel
@@ -13,7 +13,7 @@ Kernel scripts live next to this file: `KERNEL=~/.claude/skills/loop-kernel` (or
 
 ## 0. Factory files — `.factory/` (committed, per project)
 
-Agents need a durable, project-specific description of how to run and check the project. Before writing goal.md — and before the run base is recorded — the owning stage (`/dev` bootstrap, `/ship` step 0, `/fix` baseline) makes sure the target project has:
+Agents need a durable, project-specific description of how to run and check the project. Before writing goal.md — and before the run base is recorded — the owning stage (`/dev` bootstrap, `/ship` step 0, `/fix` baseline, `/oro` step 0) makes sure the target project has:
 - `.factory/checks` — one shell command per line (`#` comments allowed) that must exit 0 on every change: the full test command, lint/typecheck, and the smoke command. Template: `factory-checks-template`.
 - `.factory/run.md` — Launch, Logs, Smoke and Browser sections. Template: `factory-run-template.md`. Behavior checks (§1) and climb screens (§5) use these commands instead of guessing.
 - The pre-push hook (outer loop): `install -m 755 "$KERNEL/pre-push-hook.sh" "$(git rev-parse --git-path hooks)/pre-push"`; if a different pre-push hook already exists, report it and do not overwrite. The hook runs `factory-check.sh` against the upstream base on every push, so no check depends on an agent choosing to run it.
@@ -21,7 +21,7 @@ Create any missing file by inspecting the project (package.json scripts, Makefil
 
 ## 1. Objective — `.loop/goal.md`
 
-- The stage that owns intent writes it once, from `goal-template.md`: brainstorm/plan (`/dev`), `oro-planner` (`/ship`), the decompose step (`/fix`).
+- The stage that owns intent writes it once, from `goal-template.md`: brainstorm/plan (`/dev`), `oro-planner` (`/ship`), the decompose step (`/fix`), the goal step after `to-tickets` (`/oro`).
 - **Goal** = end state only. Steps belong in the spec/plan, never here.
 - **Done-criteria** = runnable commands only. **At least one Behavior check**: a command that exercises the real end state (run the CLI with real input, curl the endpoint, build and load the page headless, run the migration on a scratch DB). Unit tests alone are not a done-criterion set. Anything not expressible as a command goes in **Rubric**. The project's `.factory/checks` (which include its test command) run on every attempt anyway (§2), so done-criteria list only the Behavior check plus goal-specific commands.
 - **UI goals** (goal touches UI files or describes something a user sees): add `## Screens` listing 1-5 screens/states to capture (URL or route + state). Climb captures these for the judges (§5).
@@ -78,7 +78,7 @@ After all tasks pass, before finishing:
 ## 6. Distill — durability (history every run; distiller only when there are findings)
 
 First append one line of run history. `.loop/` is wiped per run, so history lives at `$MAIN/.dev/memory/history.jsonl` (`MAIN` as defined below; create the directory if missing). The distiller reads it on the next run that has findings, so patterns are caught across runs:
-`jq -nc --arg pipeline <ship|fix|dev> --arg goal "<first line of Goal>" --argjson attempts '<{"<task>":n,...}>' --argjson climb '[<score per round; [] when Climb was skipped>]' --argjson caps <n> --argjson hacks <count of [reward-hack] findings> --arg date "$(date -u +%FT%TZ)" '{date:$date,pipeline:$pipeline,goal:$goal,attempts:$attempts,climb:$climb,caps:$caps,reward_hacks:$hacks}' >> "$MAIN/.dev/memory/history.jsonl"`
+`jq -nc --arg pipeline <ship|fix|dev|oro> --arg goal "<first line of Goal>" --argjson attempts '<{"<task>":n,...}>' --argjson climb '[<score per round; [] when Climb was skipped>]' --argjson caps <n> --argjson hacks <count of [reward-hack] findings> --arg date "$(date -u +%FT%TZ)" '{date:$date,pipeline:$pipeline,goal:$goal,attempts:$attempts,climb:$climb,caps:$caps,reward_hacks:$hacks}' >> "$MAIN/.dev/memory/history.jsonl"`
 
 History holds run lines only. Runs often happen in a git worktree (/dev, climb variants), which is removed afterwards, so the line is written to the **main checkout**: `MAIN="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"`. `/babysit` appends each human PR comment to `$MAIN/.dev/memory/human-feedback.md` as `- [human] <YYYY-MM-DD> PR#<n>: <summary> (<url>)`.
 
@@ -96,7 +96,7 @@ Unattended runs (`/dev --auto`) `touch .loop/auto` after writing goal.md and `rm
 ## 8. Integrity — no reward hacking, by construction
 
 The agent that makes tests pass never decides what the tests are.
-1. **Tests before code, by a different agent.** `/ship` and `/fix`: `oro-tester` writes the acceptance tests from goal.md + spec only (no code exists yet) and shows them failing for the right reason (the behavior is missing, not a syntax error). `/dev`: each task is split in two. First `oro-tester` (plan-test mode) commits the task's test code from the plan exactly as written and shows it red; it is locked; only then is `oro-implementer` dispatched, to write the implementation alone.
+1. **Tests before code, by a different agent.** `/ship` and `/fix`: `oro-tester` writes the acceptance tests from goal.md + spec only (no code exists yet) and shows them failing for the right reason (the behavior is missing, not a syntax error). `/dev`: each task is split in two. First `oro-tester` (plan-test mode) commits the task's test code from the plan exactly as written and shows it red; it is locked; only then is `oro-implementer` dispatched, to write the implementation alone. `/oro` (and the `tdd` skill on its own): per ticket, `oro-tester` writes the tests from the ticket and spec in the ticket's worktree; they are locked there (`.loop/test-lock` and `.loop/lock-ref` inside that worktree) before the implementer is dispatched.
 2. **Lock.** As soon as tests are committed and observed red (every pipeline): `shasum -a 256 <test files> >> .loop/test-lock`. Record the test commit: /ship and /fix → `git rev-parse HEAD > .loop/lock-ref`; /dev → per task, `git rev-parse HEAD > .loop/lock-ref-<task-id>` (parallel tasks in a wave each get their own). The lock only grows; existing entries are never rewritten during a run.
 3. **Enforcement, three layers:** `guard-edits.sh` (PreToolUse) denies Edit/Write to locked tests and to the frozen goal.md; `test-guard.sh` hash-checks the lock, so edits made via Bash are caught at the next metric run; the blind reviewer and judges fail special-casing.
 4. **Reward hacking (always a FAIL, tagged `[reward-hack]`):** editing, skipping or weakening a locked test; changing test config or runner flags to narrow or silence a run; special-casing test inputs or hard-coding expected outputs; detecting a test environment in production code; swallowing errors so a check passes; mocking out the code under test; editing goal.md or a done-criterion; claiming green without the command output; pushing with `--no-verify` or disabling the pre-push hook.
