@@ -218,7 +218,7 @@ The next wave's oro-implementer subagents only need: the next task slice, the wo
 **Directive (user, 2026-11-11):** open the PR as soon as every task has passed its review. The push itself runs `.factory/checks` + test-guard (pre-push hook, loop-kernel §0); goal verification runs *after* the PR is open (Phase 5); anything it catches is fixed by updating the PRs. Per-task scoped tests + per-task review are the gate for opening.
 
 1. Run the **branch-integrity precheck** (below) so the pushed branch carries every task.
-2. Push the branch (a push blocked by the pre-push hook is fixed test-first and retried — never `--no-verify`) and `gh pr create` against the base branch (in a stack, the previous phase's branch). Title + summary from the plan. The body MUST contain a line saying full verification is pending and that failures will be fixed in this PR (or the earlier stacked PR they belong to), plus the "Not verified" list.
+2. Push the branch (a push blocked by the pre-push hook is fixed test-first and retried — never `--no-verify`) and open the PR with `gh api` ("Open" in `~/.claude/skills/loop-kernel/github.md`; never `gh pr`, which fails in cloud sessions) against the base branch (in a stack, the previous phase's branch). Title + summary from the plan. The body MUST contain a line saying full verification is pending and that failures will be fixed in this PR (or the earlier stacked PR they belong to), plus the "Not verified" list.
 3. Never merge. Never force-push a branch someone else's PR is stacked on without rebasing the stack after it.
 
 **Branch-integrity precheck.** A subagent may have detached the worktree HEAD during the run, leaving the branch ref behind the real work — pushing the ref would then ship only part of the plan. Confirm the branch label actually points at the work tip:
@@ -260,7 +260,7 @@ If any fail, **update the PRs**:
 
 When verification is green, run **loop-kernel §2 step 3 (mutate-check)** over the run and **§5 (Climb)** against the run base — each only when its kernel condition holds (a small, non-risky diff skips both) — re-run verification if the climb changed code, then **§6 (Distill)**. Push any resulting commits to the PR.
 
-Post the result as a PR comment (`gh pr comment`): each check with pass/fail and counts, fixes pushed (SHAs, which PR), anything environmental. Update the PR body's "pending" line to the result. State the result explicitly — no "it should be working".
+Post the result as a PR comment ("Top-level comment" in `~/.claude/skills/loop-kernel/github.md`): each check with pass/fail and counts, fixes pushed (SHAs, which PR), anything environmental. Update the PR body's "pending" line to the result. State the result explicitly — no "it should be working".
 
 Merging stays the user's call: never merge.
 
@@ -273,7 +273,7 @@ Always the last step, once Phase 5 has posted its result (a Phase 5 `ESCALATE` d
 - **Interactive / main session:** invoke `/babysit <PR>` (every PR of the stack in one invocation). It loops — PR events in cloud sessions, a 5-minute poll elsewhere — fixing or pushing back on every new comment and failing check until the PR is quiet, then notifies the user for the merge decision. Do not remove the worktree before babysit is done; it works there.
 - **Inside `oro-phase-executor`:** do not loop in the subagent. Return the PR number(s) in the summary; the `/dev` orchestrator babysits them.
 
-No PR was opened (no `gh` auth) → skip this phase and say so.
+No PR was opened (no GitHub access) → skip this phase and say so.
 
 ---
 
@@ -363,7 +363,7 @@ When dispatched by `oro-phase-executor` under `/dev --auto`, never wait for a us
 - **Red baseline (§1.3):** do not start the plan; return an `ESCALATE:` block with the failing output.
 - **Plan-test not red for the right reason after one re-dispatch:** return an `ESCALATE:` block (the plan's test is likely wrong; that is a planning decision).
 - **Review cap hit (§3.4) / verification cap hit (Phase 5):** return an `ESCALATE:` block naming the task and last findings (the PR stays open; say so in a PR comment).
-- **Open the PR (Phase 4):** as soon as all tasks pass review, run the branch-integrity precheck, push, and open the PR if `gh` is authenticated; otherwise leave the branch. Then run Phase 5 and fix failures into the PRs. Never merge.
+- **Open the PR (Phase 4):** as soon as all tasks pass review, run the branch-integrity precheck, push, and open the PR if GitHub is reachable (the access check in `~/.claude/skills/loop-kernel/github.md`); otherwise leave the branch. Then run Phase 5 and fix failures into the PRs. Never merge.
 - **Babysit (Phase 6):** return the PR number(s); the `/dev` orchestrator runs `/babysit`.
 - Distill proposals are listed in the summary, not applied.
 This section is inert when the skill runs interactively.

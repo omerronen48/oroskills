@@ -200,6 +200,8 @@ Every pipeline (`/oro`, `/dev`, `/ship`, `/fix`) runs on one shared loop contrac
 - **Severity:** review findings are tagged `[P0]`–`[P3]`; only P0–P2 (and reward hacks) trigger a retry. A coder may `REJECT:` a P2 with a reason; the next blind reviewer drops or re-raises it.
 - **Self-improvement (automatic):** at the end of any run with findings, the distiller reads that run's findings, the run history (`.dev/memory/history.jsonl`, one line per run) and human PR comments recorded by `/babysit` (`.dev/memory/human-feedback.md`); `lessons-for.sh` feeds the resulting lessons to the next coder. Nothing needs to be run by hand.
 
+- **GitHub calls:** every pipeline uses `gh api` (REST), written once in `skills/loop-kernel/github.md`, so the same commands work locally and in Claude Code cloud sessions, where `gh pr` and `gh issue` are blocked.
+
 `.loop/` lives in your project and should be git-ignored.
 
 ## Requirements
@@ -240,6 +242,7 @@ skills/
   loop-kernel/         SKILL.md  goal-template.md  factory-checks-template  factory-run-template.md
                        factory-check.sh  test-guard.sh  mutate-check.sh  lessons-for.sh
                        guard-edits.sh  goal-stop.sh  pre-push-hook.sh      # hooks
+                       github.md                                       # the gh api calls every pipeline uses
 pipelines/                # agents install namespaced (oro-*) to avoid collisions
   ship-pipeline/
     agents/    oro-planner.md  oro-coder.md  oro-tester.md  oro-reviewer.md

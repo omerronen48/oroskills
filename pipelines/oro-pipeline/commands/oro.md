@@ -46,7 +46,7 @@ Run the oro flow for: $ARGUMENTS
 
 9. **Distill** (§6): the history line always, with `pipeline` = `oro`; the distiller only when the run produced findings. Proposals are listed, never applied. Then `rm -f .loop/active .loop/auto`.
 
-10. **PR.** Only when no `[P0]`–`[P2]` finding is open on a built ticket: push the branch (a push blocked by the pre-push hook is fixed test-first and retried, never `--no-verify`), write the body with the "pr" skill, and open the PR against the default branch — or mark the draft PR "implement-spec" opened as ready. The body lists parked tickets and closes the spec and the built tickets. No tracker auth → leave the branch and say so. Nothing built green → no PR.
+10. **PR.** Only when no `[P0]`–`[P2]` finding is open on a built ticket: push the branch (a push blocked by the pre-push hook is fixed test-first and retried, never `--no-verify`), write the body with the "pr" skill, and open the PR against the default branch — or mark the draft PR "implement-spec" opened as ready. Use `gh api` as written in `~/.claude/skills/loop-kernel/github.md`, never `gh pr`. The body lists parked tickets and closes the spec and the built tickets. No tracker auth → leave the branch and say so. Nothing built green → no PR.
 
 11. **Babysit.** Run `/babysit <PR>` until the PR is quiet.
 
