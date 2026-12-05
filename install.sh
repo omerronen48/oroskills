@@ -12,6 +12,11 @@
 set -euo pipefail
 
 SKILLS=(project-time brainstorming-time writing-plans-time executing-plan-time caveman loop-kernel)
+# The oro flow: skills imported from mattpocock/skills (MIT), plus blind-review and a locked-test tdd.
+FLOW_SKILLS=(grill-with-docs grilling grill-me prototype to-spec to-tickets implement implement-spec tdd blind-review pr retro
+  wayfinder diagnosing-bugs triage improve-codebase-architecture codebase-design domain-modeling
+  wait-what to-questionnaire wizard research handoff writing-for-agents setup-oro-skills bootstrap-domain-docs)
+SKILLS+=("${FLOW_SKILLS[@]}")
 # The ship pipeline ships as agents + a slash command rather than a skill.
 # Agents are namespaced (oro-*) to avoid collisions in the global agents dir.
 AGENTS=(oro-planner oro-coder oro-tester oro-reviewer)
@@ -26,6 +31,8 @@ RETIRED_COMMANDS=(loop-manager loop-worker address-review)
 FIX_COMMANDS=(fix)
 # The review pipeline (post-PR babysitting) also reuses the ship agents.
 REVIEW_COMMANDS=(babysit)
+# The oro pipeline: one front door over the oro flow skills, reusing the ship and dev agents.
+ORO_COMMANDS=(oro)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SCOPE="global"
@@ -232,7 +239,7 @@ uninstall() {
   local item tmp
   for item in "${SKILLS[@]}"; do rm -rf "$SKILLS_DIR/$item"; done
   for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
-  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
+  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}" "${ORO_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
   rm -f "$HOOK_DEST" "$STATE_DEST" "$GOAL_STOP_DEST" "$GUARD_DEST" "$BASE_DIR/memory-protocol.md" "$MODE_FILE"
   rm -f "$BASE_DIR/dev-resume-guard.sh" "$BASE_DIR/dev-auto-repos" "$BASE_DIR/oro-usage.json"
   # Drop the resume-guard crontab line only if present (no-op otherwise, so a
@@ -319,6 +326,10 @@ for command in "${REVIEW_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/review-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
 
+for command in "${ORO_COMMANDS[@]}"; do
+  install_item "$SCRIPT_DIR/pipelines/oro-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
+done
+
 # Remove dangling symlinks that point into this repo (left behind by renames).
 for dir in "$SKILLS_DIR" "$AGENTS_DIR" "$COMMANDS_DIR"; do
   for link in "$dir"/*; do
@@ -370,5 +381,5 @@ else
   install_ponytail
 
   echo
-  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/ship, /fix, /dev, /babysit), caveman default, and ponytail."
+  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/oro, /ship, /fix, /dev, /babysit), caveman default, and ponytail."
 fi

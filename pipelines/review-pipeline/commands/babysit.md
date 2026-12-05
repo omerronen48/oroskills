@@ -5,20 +5,20 @@ argument-hint: [<PR number or URL> ...] [--repo <owner/repo>] [--once]
 
 Babysit PR(s): $ARGUMENTS
 
-`/babysit` is the **post-PR lane** and the last step of every pipeline that opens a PR. It runs unattended: no confirmation gates. It fixes, replies, resolves and pushes on its own, and stops only at the final notification. **It never merges** — merging is my call.
+`/babysit` is the **post-PR lane** and the last step of every pipeline that opens a PR. It runs unattended: no confirmation gates. Every GitHub call uses `gh api` as written in `~/.claude/skills/loop-kernel/github.md` — never `gh pr` or `gh run`, which fail in cloud sessions. It fixes, replies, resolves and pushes on its own, and stops only at the final notification. **It never merges** — merging is my call.
 
 Every comment babysit posts ends with the marker `<!-- babysit -->`. Comments carrying the marker are babysit's own (they are posted from my account) and are never treated as feedback.
 
 ## Setup (once per PR)
 1. Resolve the PRs: numbers/URLs from the arguments, else the PR for the current branch. No PR found → stop and ask me which.
-2. Work on the PR branch: the existing worktree for it if one exists, else `gh pr checkout <n>`. Make sure `.pipeline/` and `.review/` are gitignored.
+2. Work on the PR branch: the existing worktree for it if one exists, else check it out ("Check out the PR branch" in github.md). Make sure `.pipeline/` and `.review/` are gitignored.
 3. Ledger: `.review/babysit-<n>.md` in the main checkout (`git worktree list --porcelain | sed -n '1s/^worktree //p'`), one line per item: `<comment id or check name> | <author> | fixed <sha> / pushed-back (count) / parked: <reason>`, plus `last-fix-push: <sha> <UTC time>` and `coderabbit-retriggered: <sha>`. An item in the ledger is handled. Ledger missing (new container) → rebuild it from the marker replies already on the PR.
 
 ## Tick (repeat until Done)
 4. **Gather**, in one batch (with Code Mode active, one script that makes every call and returns only the new items):
-   - Review threads with their resolved state (GraphQL `reviewThreads`; where GraphQL is refused, the session's REST equivalent), review bodies (`pulls/<n>/reviews`) and issue comments (`issues/<n>/comments`).
-   - Checks: `gh pr checks <n>`; for each failure, the actual error from `gh run view <run-id> --log-failed`.
-   - `mergeable` state.
+   - Review threads with their resolved state, review bodies and top-level comments ("Comments and reviews" in github.md).
+   - Checks: check runs and commit statuses on the head SHA; for each failure, the actual error ("Checks" in github.md).
+   - `mergeable` state ("Read" in github.md).
    Drop: resolved threads, marker comments, ledger items, and non-actionable bot output (walkthrough summaries, "review in progress", pure praise). What is left is this tick's punch list. Comments from **anyone** count — bots and humans alike.
 5. **Triage** each item — think, do not obey. Check the claim against the code first; bots are often wrong and humans are sometimes wrong. Pick one:
    - **fix** — the comment is right (or cheap and harmless to honor).
@@ -36,7 +36,7 @@ Every comment babysit posts ends with the marker `<!-- babysit -->`. Comments ca
    - For each comment whose author login does not end in `[bot]`, append `- [human] <YYYY-MM-DD> PR#<n>: <one-line summary> (<comment URL>)` to `.dev/memory/human-feedback.md` in the main checkout (loop-kernel §6).
 7. **Push** once per tick, after the full test suite is green: plain `git push` (the pre-push hook runs; never `--no-verify`, never force). In a stack, merge the fixed branch forward into each later branch and push those (executing-plan-time Phase 5). Record `last-fix-push` in the ledger.
 8. **Reply** to every item, then update the ledger:
-   - fixed → reply `Fixed in <sha>: <what changed>` and **resolve the thread**;
+   - fixed → reply `Fixed in <sha>: <what changed>` and **resolve the thread** ("Comments and reviews" in github.md);
    - pushed back → reply with the reason; leave the thread open for the reviewer;
    - parked → reply `Left for the PR owner to decide: <reason>`; leave it open.
    Top-level comments and review bodies get a quoted reply as an issue comment. Every reply ends with `<!-- babysit -->`.

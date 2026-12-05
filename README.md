@@ -2,12 +2,13 @@
 
 Claude Code skills and commands that take work from **idea → spec → plan → code → a PR that is ready to merge**. Graphify-first, parallelization-aware, TDD-enforced.
 
-![oroskills flow: pick a door, every door opens a PR, /babysit works the review feedback, you decide on the merge](assets/flow.svg)
+![oroskills flow: pick a door (/oro, /fix, /ship, the chain or /dev), every door opens a PR, /babysit works the review feedback, you decide on the merge](assets/flow.svg)
 
 ## At a glance
 
-- **4 chain skills:** `project-time` → `brainstorming-time` → `writing-plans-time` → `executing-plan-time`.
-- **4 commands:** `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop).
+- **The oro flow:** `/oro` — pick an on-ramp, finish it interactively, then it runs unattended to a PR: `grill-with-docs` → `to-spec` → `to-tickets` → `implement-spec` → `pr` → `retro`.
+- **The classic chain (4 skills):** `project-time` → `brainstorming-time` → `writing-plans-time` → `executing-plan-time`.
+- **5 commands:** `/oro` (the front door), `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop).
 - **Every door ends the same way:** a PR is opened, `/babysit` handles review comments and CI until the PR is quiet, and you get a notification. Nothing is ever merged for you.
 - **One shared contract** under all of it (`loop-kernel`): tests written first and locked, blind review, 3 attempts, lessons carried forward.
 - **Session defaults:** caveman mode, an emoji statusline, and the ponytail minimal-code plugin.
@@ -29,7 +30,7 @@ Flags:
 | `--force` | Overwrite same-named skills/agents (and an existing statusline) |
 | `--refresh` | Re-link new files + re-copy hook scripts (skips statusline); used by the post-merge hook |
 
-What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
+What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
 
 - **Changes apply live** — symlinked files take effect with no reinstall. A `post-merge` git hook re-runs `install.sh --refresh` on every `git pull` to wire newly-added files (skips statusline; won't clobber a non-oroskills hook).
 - Verify: `ls ~/.claude/skills/` and `ls ~/.claude/commands/`, then restart Claude Code.
@@ -74,6 +75,43 @@ Emoji bar installed and wired into `settings.json`:
 - With Claude Code's Code Mode on, the chain skills batch their read-only research into one script; with the `Workflow` tool, `executing-plan-time` runs each parallel wave as one workflow script.
 - Auto-trigger from their descriptions, or invoke explicitly (`Use writing-plans-time on <spec file>.`).
 
+## The oro flow
+
+Skills imported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `THIRD-PARTY-NOTICES.md`), wired to the loop kernel. `/oro` runs them end to end; each also works on its own.
+
+Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHub, GitLab or local files under `.scratch/`), the triage labels and where `GLOSSARY.md` and ADRs live.
+
+| Skill | What it does |
+|---|---|
+| **grill-with-docs** | Interviews you until the idea is sharp; writes `GLOSSARY.md` and ADRs as it goes. `grill-me` is the same without the docs; `grilling` is the primitive both run. |
+| **prototype** | Throwaway code that answers one design question. |
+| **to-spec** | The conversation → a spec on the tracker. No interview. |
+| **to-tickets** | Spec → thin end-to-end tickets with blocking links. |
+| **implement** | Builds one ticket or a small job in this session. |
+| **implement-spec** | Builds a whole spec: parallel implementers in worktrees, one integration branch. |
+| **tdd** | **Changed:** `oro-tester` writes each slice's tests, they are hash-locked, the coder makes them pass and cannot edit them. |
+| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. Replaces his `code-review`. |
+| **pr** | Shapes the PR body. |
+| **retro** | **Changed:** also reads the kernel's findings, lessons, run history and human PR comments, and reuses the distiller's proposals. |
+| **wayfinder** | On-ramp: plans an effort too big for one session as a map of decision tickets. |
+| **diagnosing-bugs** | On-ramp: builds a loop that goes red on the bug, then finds the cause. |
+| **triage** | On-ramp: moves incoming issues and external PRs to agent-ready briefs. |
+| **improve-codebase-architecture**, **codebase-design**, **domain-modeling** | Codebase health: find modules to deepen, design their interfaces, keep the glossary and ADRs. |
+| **bootstrap-domain-docs** | **New:** backfills `GLOSSARY.md` and ADRs for an existing codebase: scans the code for candidate terms and decisions, then runs `grill-with-docs` so you confirm each one. |
+| **wait-what**, **to-questionnaire**, **wizard**, **research**, **handoff**, **writing-for-agents** | Helpers. |
+
+### `/oro` — pick an on-ramp, get a PR
+
+1. **Pick the on-ramp** from a menu: an idea (`grill-with-docs`), a huge unclear effort (`wayfinder`), a bug (`diagnosing-bugs`), incoming issues (`triage`).
+2. **Run it with you.** This part is interactive. `wayfinder` resolves one decision per session, so re-run `/oro` until its map is clear.
+3. **Say go.** Everything after is unattended.
+4. **Plan:** `to-spec` → `to-tickets`, then a frozen `.loop/goal.md` checked by `oro-critic`. The bug path skips this.
+5. **Build:** `implement-spec`. Per ticket: locked tests from `oro-tester` → implementer → test-guard → `blind-review`. 3 attempts, then the ticket is parked and the rest carry on.
+6. **Wrap up:** full factory check, a docs sync that updates `GLOSSARY.md` and ADRs from the diff, the distiller, the PR, `/babysit`, then `retro`.
+7. **Report:** the PR, parked tickets, and the distiller's and retro's proposals for you to approve. Never merges.
+
+`--climb` adds the final hill-climb; it is off otherwise.
+
 ## Pipelines
 
 ### Which door?
@@ -81,6 +119,7 @@ Emoji bar installed and wired into `settings.json`:
 | Situation | Door | Discipline you get |
 |---|---|---|
 | Trivial edit (rename, typo, one-liner) | none — just ask | judgment |
+| New work, or anything that starts unclear | `/oro` | on-ramp picker, then spec → tickets → locked-test build → blind review → PR |
 | Single bug | `/fix` | repro-test-first, stacked branch, full-suite regression guard |
 | Punch-list of small fixes/chores | `/fix` | branch per fix, regression guard after each |
 | One small self-contained feature | `/ship` | planner→tester→coder→reviewer on a `ship/<slug>` branch (fast lane: tests-first, no worktree) |
@@ -146,7 +185,7 @@ Flags:
 
 ## Loop kernel
 
-Every pipeline (`/dev`, `/ship`, `/fix`) runs on one shared loop contract, `skills/loop-kernel`:
+Every pipeline (`/oro`, `/dev`, `/ship`, `/fix`) runs on one shared loop contract, `skills/loop-kernel`:
 
 - **Objective:** `.loop/goal.md` holds the end state, done-criteria as commands, and a rubric. It is frozen once coding starts.
 - **Metric:** per `/dev` task only test-guard plus the task's own tests run; otherwise one command, `factory-check.sh`, runs the project's `.factory/checks`, the goal's done-criteria and `test-guard.sh` (which fails on new skips/xfails, deleted assertions, a drop in test count, test edits outside the manifest, or removed factory checks). Every failure ends in a `→ fix:` line: the error is the prompt.
@@ -160,6 +199,8 @@ Every pipeline (`/dev`, `/ship`, `/fix`) runs on one shared loop contract, `skil
 - **Outer loop (pre-push):** the hook (`pre-push-hook.sh`) runs `factory-check.sh` on every push — deterministic, no API key, no CI; `executing-plan-time` does not repeat those checks after the push. `mutate-check.sh` stays in-session (kernel §2).
 - **Severity:** review findings are tagged `[P0]`–`[P3]`; only P0–P2 (and reward hacks) trigger a retry. A coder may `REJECT:` a P2 with a reason; the next blind reviewer drops or re-raises it.
 - **Self-improvement (automatic):** at the end of any run with findings, the distiller reads that run's findings, the run history (`.dev/memory/history.jsonl`, one line per run) and human PR comments recorded by `/babysit` (`.dev/memory/human-feedback.md`); `lessons-for.sh` feeds the resulting lessons to the next coder. Nothing needs to be run by hand.
+
+- **GitHub calls:** every pipeline uses `gh api` (REST), written once in `skills/loop-kernel/github.md`, so the same commands work locally and in Claude Code cloud sessions, where `gh pr` and `gh issue` are blocked.
 
 `.loop/` lives in your project and should be git-ignored.
 
@@ -194,15 +235,22 @@ skills/
   writing-plans-time/  SKILL.md  plan-template.md
   executing-plan-time/ SKILL.md
   caveman/             SKILL.md  caveman-hook.sh  caveman-state.sh  statusline-snippet.sh
+  blind-review/        SKILL.md                      # new: blind Standards + Spec review
+  bootstrap-domain-docs/ SKILL.md                    # new: glossary + ADRs from existing code
+  tdd/                 SKILL.md  tests.md  mocking.md  # imported, changed to locked tests
+  <23 more flow skills>                              # imported from mattpocock/skills, see The oro flow
   loop-kernel/         SKILL.md  goal-template.md  factory-checks-template  factory-run-template.md
                        factory-check.sh  test-guard.sh  mutate-check.sh  lessons-for.sh
                        guard-edits.sh  goal-stop.sh  pre-push-hook.sh      # hooks
+                       github.md                                       # the gh api calls every pipeline uses
 pipelines/                # agents install namespaced (oro-*) to avoid collisions
   ship-pipeline/
     agents/    oro-planner.md  oro-coder.md  oro-tester.md  oro-reviewer.md
     commands/  ship.md
   fix-pipeline/
     commands/  fix.md          # reuses ship-pipeline's oro-coder/tester/reviewer
+  oro-pipeline/
+    commands/  oro.md          # front door over the flow skills; reuses ship + dev agents
   review-pipeline/
     commands/  babysit.md      # post-PR lane; reuses ship-pipeline's agents
   dev-pipeline/
@@ -212,11 +260,12 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
     memory-protocol.md  RUNBOOK-autonomous-dev.md  dev-resume-guard.sh
     no-merge-settings.json    # deny-merge permissions for unattended runs
 assets/                   # flow.svg (the diagram above)
-tests/                    # script behavior tests run by .factory/checks (dev/, loop/)
+tests/                    # script behavior tests run by .factory/checks (dev/, loop/, oro/)
 statusline-command.sh     # emoji bar with the caveman chip
 install.sh
 LICENSE                   # MIT
+THIRD-PARTY-NOTICES.md    # licence for the skills imported from mattpocock/skills
 .factory/                 # this repo's own checks + run.md (loop-kernel §0)
 ```
 
-`tests/` are behavior tests, run by `.factory/checks`: each executes a real script (sandbox install, resume guard, no-merge settings, test-guard, factory-check, mutate-check, pre-push hook, guard-edits, goal-stop, lessons-for). Nothing pins the prose of skills, agents or commands, and nothing tests agent behavior.
+`tests/` are behavior tests, run by `.factory/checks`: each executes a real script (sandbox install, resume guard, no-merge settings, test-guard, factory-check, mutate-check, pre-push hook, guard-edits, goal-stop, lessons-for). `oro/check_oro_flow.sh` checks the flow's wiring: every skill a flow skill calls is shipped, and the lock recipe in `tdd` trips the real guard scripts. Nothing pins the prose of skills, agents or commands, and nothing tests agent behavior.
