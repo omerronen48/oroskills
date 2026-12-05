@@ -26,6 +26,10 @@ done
 ! grep -rnE 'setup-matt-pocock-skills|ask-matt' skills pipelines || fail "reference to a skill that was not imported"
 ! grep -rnE 'Skill tool with .code-review.' skills pipelines || fail "flow still calls code-review instead of blind-review"
 
+# 3b. The GitHub tracker doc must work in cloud sessions: REST only, no GraphQL-backed porcelain
+# (the one allowed exception is the local fallback for draft -> ready).
+! grep -nE 'gh (issue|label|repo) |gh pr (create|view|comment|edit|close|diff|list)' skills/setup-oro-skills/issue-tracker-github.md || fail "GitHub tracker doc uses gh porcelain; use gh api"
+
 # 4. The flow is wired to the kernel.
 grep -q 'oro-tester' skills/tdd/SKILL.md || fail "tdd: tests not written by oro-tester"
 grep -q 'test-lock' skills/tdd/SKILL.md || fail "tdd: no lock step"
