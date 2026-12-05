@@ -15,7 +15,7 @@ SKILLS=(project-time brainstorming-time writing-plans-time executing-plan-time c
 # The oro flow: skills imported from mattpocock/skills (MIT), plus blind-review and a locked-test tdd.
 FLOW_SKILLS=(grill-with-docs grilling grill-me prototype to-spec to-tickets implement implement-spec tdd blind-review pr retro
   wayfinder diagnosing-bugs triage improve-codebase-architecture codebase-design domain-modeling
-  wait-what to-questionnaire wizard research handoff writing-for-agents setup-oro-skills)
+  wait-what to-questionnaire wizard research handoff writing-for-agents setup-oro-skills bootstrap-domain-docs)
 SKILLS+=("${FLOW_SKILLS[@]}")
 # The ship pipeline ships as agents + a slash command rather than a skill.
 # Agents are namespaced (oro-*) to avoid collisions in the global agents dir.

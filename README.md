@@ -97,6 +97,7 @@ Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHu
 | **diagnosing-bugs** | On-ramp: builds a loop that goes red on the bug, then finds the cause. |
 | **triage** | On-ramp: moves incoming issues and external PRs to agent-ready briefs. |
 | **improve-codebase-architecture**, **codebase-design**, **domain-modeling** | Codebase health: find modules to deepen, design their interfaces, keep the glossary and ADRs. |
+| **bootstrap-domain-docs** | **New:** backfills `GLOSSARY.md` and ADRs for an existing codebase: scans the code for candidate terms and decisions, then runs `grill-with-docs` so you confirm each one. |
 | **wait-what**, **to-questionnaire**, **wizard**, **research**, **handoff**, **writing-for-agents** | Helpers. |
 
 ### `/oro` — pick an on-ramp, get a PR
@@ -233,6 +234,7 @@ skills/
   executing-plan-time/ SKILL.md
   caveman/             SKILL.md  caveman-hook.sh  caveman-state.sh  statusline-snippet.sh
   blind-review/        SKILL.md                      # new: blind Standards + Spec review
+  bootstrap-domain-docs/ SKILL.md                    # new: glossary + ADRs from existing code
   tdd/                 SKILL.md  tests.md  mocking.md  # imported, changed to locked tests
   <23 more flow skills>                              # imported from mattpocock/skills, see The oro flow
   loop-kernel/         SKILL.md  goal-template.md  factory-checks-template  factory-run-template.md
