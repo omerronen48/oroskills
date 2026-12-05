@@ -2,7 +2,7 @@
 
 Claude Code skills and commands that take work from **idea → spec → plan → code → a PR that is ready to merge**. Graphify-first, parallelization-aware, TDD-enforced.
 
-![oroskills flow: pick a door, every door opens a PR, /babysit works the review feedback, you decide on the merge](assets/flow.svg)
+![oroskills flow: pick a door (/oro, /fix, /ship, the chain or /dev), every door opens a PR, /babysit works the review feedback, you decide on the merge](assets/flow.svg)
 
 ## At a glance
 
