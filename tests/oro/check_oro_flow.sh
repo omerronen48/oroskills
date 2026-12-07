@@ -43,6 +43,7 @@ grep -q '.claude/skills/verify-' skills/create-verification-skill/SKILL.md || fa
 grep -q '.claude/skills/verify-\*/SKILL.md' skills/blind-review/SKILL.md || fail "blind-review: does not use the verification skill"
 grep -q '.claude/skills/verify-\*/SKILL.md' pipelines/ship-pipeline/agents/oro-reviewer.md || fail "oro-reviewer: does not use the verification skill"
 grep -q 'thermo-nuclear-code-quality-review/SKILL.md' skills/blind-review/SKILL.md || fail "blind-review: no Quality axis"
+grep -q '<ponytail-ladder>' skills/blind-review/SKILL.md || fail "blind-review: no Minimal axis"
 [ -f skills/thermo-nuclear-code-quality-review/SKILL.md ] || fail "thermo-nuclear rubric missing"
 grep -q 'AskUserQuestion' pipelines/oro-pipeline/commands/oro.md || fail "/oro: no on-ramp picker"
 
