@@ -79,7 +79,7 @@ Emoji bar installed and wired into `settings.json`:
 
 Skills imported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `THIRD-PARTY-NOTICES.md`), wired to the loop kernel. `/oro` runs them end to end; each also works on its own.
 
-Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHub, GitLab or local files under `.scratch/`), the triage labels and where `GLOSSARY.md` and ADRs live.
+Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHub, GitLab or local files under `.scratch/`), the triage labels and where `GLOSSARY.md` and ADRs live, then generates and commits a `verify-<app>` skill that later reviews use to drive the app.
 
 | Skill | What it does |
 |---|---|
@@ -90,7 +90,9 @@ Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHu
 | **implement** | Builds one ticket or a small job in this session. |
 | **implement-spec** | Builds a whole spec: parallel implementers in worktrees, one integration branch. |
 | **tdd** | **Changed:** `oro-tester` writes each slice's tests, they are hash-locked, the coder makes them pass and cannot edit them. |
-| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. Replaces his `code-review`. |
+| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. A third Behaviour reviewer drives the app when the repo has a `verify-<app>` skill. Replaces his `code-review`. |
+| **create-verification-skill** | From [cursor/plugins](https://github.com/cursor/plugins) pstack (Lauren Tan). Generates a project-local `.claude/skills/verify-<app>/` skill: launch, doctor, drive, evidence, cleanup, plus a feature map. Run by `setup-oro-skills`. `maintain-verification-skill` keeps it honest as the app changes. |
+| **thermo-nuclear-code-quality-review** | From cursor/plugins Thermos (Cursor). A very strict maintainability review: structural simplification, the 1,000-line file rule, no spaghetti growth. Standalone; invoke it yourself. |
 | **pr** | Shapes the PR body. |
 | **retro** | **Changed:** also reads the kernel's findings, lessons, run history and human PR comments, and reuses the distiller's proposals. |
 | **wayfinder** | On-ramp: plans an effort too big for one session as a map of decision tickets. |

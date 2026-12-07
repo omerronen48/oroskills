@@ -37,6 +37,11 @@ grep -q 'blind-review' skills/implement/SKILL.md || fail "implement: no blind-re
 grep -q 'oro-tester' skills/implement-spec/SKILL.md || fail "implement-spec: tests not written by oro-tester"
 grep -q 'never a fork' skills/blind-review/SKILL.md || fail "blind-review: reviewers not held out"
 grep -q 'lessons.md' skills/retro/SKILL.md || fail "retro: does not read kernel lessons"
+grep -q 'Skill tool with "create-verification-skill"' skills/setup-oro-skills/SKILL.md || fail "setup: does not generate the verification skill"
+grep -q '.claude/skills/verify-' skills/create-verification-skill/SKILL.md || fail "create-verification-skill: not writing to .claude/skills"
+! grep -rn '\.cursor/' skills/create-verification-skill skills/maintain-verification-skill || fail "verification skills still point at .cursor/"
+grep -q '.claude/skills/verify-\*/SKILL.md' skills/blind-review/SKILL.md || fail "blind-review: does not use the verification skill"
+grep -q '.claude/skills/verify-\*/SKILL.md' pipelines/ship-pipeline/agents/oro-reviewer.md || fail "oro-reviewer: does not use the verification skill"
 grep -q 'AskUserQuestion' pipelines/oro-pipeline/commands/oro.md || fail "/oro: no on-ramp picker"
 
 # 5. The lock recipe from the tdd skill works against the real kernel scripts.

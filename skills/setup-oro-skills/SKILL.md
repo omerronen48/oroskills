@@ -1,6 +1,6 @@
 ---
 name: setup-oro-skills
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, domain doc layout, and a project verification skill that reviews use to drive the app. Run once before first use of the other engineering skills."
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
+- **Verification skill**: a project-local `verify-<app>` skill that launches the app and drives it the way a user does, so every later review can prove behaviour instead of reading code
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -25,6 +26,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
+- `.claude/skills/verify-*/`: does a project verification skill already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
 - [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
@@ -61,6 +63,8 @@ The defaults are the five canonical roles, each label string equal to its name: 
 **Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found several bounded contexts. Then confirm which layout they want.
+
+**Section D: Verification skill.** No question to ask: every repo gets one. If `.claude/skills/verify-*/SKILL.md` already exists, leave it alone and mention `/maintain-verification-skill`. Otherwise it is generated in step 5.
 
 ### 3. Confirm and edit
 
@@ -99,6 +103,10 @@ The block:
 ### Domain docs
 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+
+### Verification
+
+Drive the app with the `verify-<app>` skill (`.claude/skills/verify-<app>/`). Reviews run it on the features a diff touches.
 ```
 
 On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
@@ -117,6 +125,16 @@ Then write the docs files using the seed templates in this skill folder as a sta
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 
-### 5. Done
+### 5. Generate the verification skill
+
+Skip this step when Section D found an existing one.
+
+Call the Skill tool with "create-verification-skill" and follow it to the end, including its own proof run: it interviews the repo, writes `.claude/skills/verify-<app>/` with a feature map, and drives one feature to prove the skill works. Then fill the real skill name into the `### Verification` sub-block from step 4.
+
+Commit the result together with the files from step 4: `chore: set up oro skills and the verify-<app> skill`. The skill has to be in the repo, not only on this machine, or reviews in other sessions will not find it.
+
+If the app cannot be started here (a missing service, a credential only the user has), do not write an unproven skill. Leave the `### Verification` sub-block out, tell the user exactly what blocked the launch, and name `/create-verification-skill` as the command to run once it is fixed.
+
+### 6. Done
 
 Tell the user the setup is complete. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
