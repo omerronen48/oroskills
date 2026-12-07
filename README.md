@@ -90,9 +90,9 @@ Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHu
 | **implement** | Builds one ticket or a small job in this session. |
 | **implement-spec** | Builds a whole spec: parallel implementers in worktrees, one integration branch. |
 | **tdd** | **Changed:** `oro-tester` writes each slice's tests, they are hash-locked, the coder makes them pass and cannot edit them. |
-| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. A third Behaviour reviewer drives the app when the repo has a `verify-<app>` skill. Replaces his `code-review`. |
+| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. A Quality reviewer applies the thermo-nuclear rubric, and a Behaviour reviewer drives the app when the repo has a `verify-<app>` skill. Replaces his `code-review`. |
 | **create-verification-skill** | From [cursor/plugins](https://github.com/cursor/plugins) pstack (Lauren Tan). Generates a project-local `.claude/skills/verify-<app>/` skill: launch, doctor, drive, evidence, cleanup, plus a feature map. Run by `setup-oro-skills`. `maintain-verification-skill` keeps it honest as the app changes. |
-| **thermo-nuclear-code-quality-review** | From cursor/plugins Thermos (Cursor). A very strict maintainability review: structural simplification, the 1,000-line file rule, no spaghetti growth. Standalone; invoke it yourself. |
+| **thermo-nuclear-code-quality-review** | From cursor/plugins Thermos (Cursor). A very strict maintainability review: structural simplification, the 1,000-line file rule, no spaghetti growth. Used as the Quality axis of `blind-review`; also works on its own. |
 | **pr** | Shapes the PR body. |
 | **retro** | **Changed:** also reads the kernel's findings, lessons, run history and human PR comments, and reuses the distiller's proposals. |
 | **wayfinder** | On-ramp: plans an effort too big for one session as a map of decision tickets. |
