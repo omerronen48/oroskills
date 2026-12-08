@@ -32,7 +32,7 @@ done
 for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-judge oro-distiller oro-critic; do
   [ -e "$SB/.claude/agents/$agent.md" ] || fail "agent $agent missing"
 done
-for cmd in ship dev fix babysit oro; do
+for cmd in ship dev fix babysit oro oro-help; do
   [ -e "$SB/.claude/commands/$cmd.md" ] || fail "command $cmd missing"
 done
 for old in commands/loop-worker.md commands/loop-manager.md commands/address-review.md agents/oro-triager.md; do
