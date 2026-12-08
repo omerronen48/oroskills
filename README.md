@@ -8,7 +8,7 @@ Claude Code skills and commands that take work from **idea → spec → plan →
 
 - **The oro flow:** `/oro` — pick an on-ramp, finish it interactively, then it runs unattended to a PR: `grill-with-docs` → `to-spec` → `to-tickets` → `implement-spec` → `pr` → `retro`.
 - **The classic chain (4 skills):** `project-time` → `brainstorming-time` → `writing-plans-time` → `executing-plan-time`.
-- **5 commands:** `/oro` (the front door), `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop).
+- **6 commands:** `/oro-help` (what to run when, with a diagram), `/oro` (the front door), `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop).
 - **Every door ends the same way:** a PR is opened, `/babysit` handles review comments and CI until the PR is quiet, and you get a notification. Nothing is ever merged for you.
 - **One shared contract** under all of it (`loop-kernel`): tests written first and locked, blind review, 3 attempts, lessons carried forward.
 - **Session defaults:** caveman mode, an emoji statusline, and the ponytail minimal-code plugin.
@@ -30,7 +30,7 @@ Flags:
 | `--force` | Overwrite same-named skills/agents (and an existing statusline) |
 | `--refresh` | Re-link new files + re-copy hook scripts (skips statusline); used by the post-merge hook |
 
-What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
+What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/oro-help` `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
 
 - **Changes apply live** — symlinked files take effect with no reinstall. A `post-merge` git hook re-runs `install.sh --refresh` on every `git pull` to wire newly-added files (skips statusline; won't clobber a non-oroskills hook).
 - Verify: `ls ~/.claude/skills/` and `ls ~/.claude/commands/`, then restart Claude Code.
@@ -113,6 +113,8 @@ Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHu
 7. **Report:** the PR, parked tickets, and the distiller's and retro's proposals for you to approve. Never merges.
 
 `--climb` adds the final hill-climb; it is off otherwise.
+
+Not sure which to run? `/oro-help` prints a flow diagram and when to use each command and skill; `/oro-help <name>` shows one item. The flow test fails if a shipped skill or command is missing from it.
 
 ## Pipelines
 
@@ -253,6 +255,7 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
     commands/  fix.md          # reuses ship-pipeline's oro-coder/tester/reviewer
   oro-pipeline/
     commands/  oro.md          # front door over the flow skills; reuses ship + dev agents
+               oro-help.md     # prints the diagram and when to use what
   review-pipeline/
     commands/  babysit.md      # post-PR lane; reuses ship-pipeline's agents
   dev-pipeline/

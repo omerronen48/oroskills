@@ -47,6 +47,12 @@ grep -q '<ponytail-ladder>' skills/blind-review/SKILL.md || fail "blind-review: 
 [ -f skills/thermo-nuclear-code-quality-review/SKILL.md ] || fail "thermo-nuclear rubric missing"
 grep -q 'AskUserQuestion' pipelines/oro-pipeline/commands/oro.md || fail "/oro: no on-ramp picker"
 
+# 4b. /oro-help must name every shipped skill and command, so it cannot drift.
+H=pipelines/oro-pipeline/commands/oro-help.md
+for s in $(ls skills) $(ls pipelines/*/commands/ | grep '\.md$' | sed 's/\.md$//'); do
+  grep -qE "(\*\*|\`)/?$s([ \`*]|$)" "$H" || fail "/oro-help does not mention: $s"
+done
+
 # 5. The lock recipe from the tdd skill works against the real kernel scripts.
 command -v jq >/dev/null || { echo "PASS: oro flow (lock recipe skipped: jq missing)"; exit 0; }
 K="$REPO/skills/loop-kernel"

@@ -34,7 +34,7 @@ FIX_COMMANDS=(fix)
 # The review pipeline (post-PR babysitting) also reuses the ship agents.
 REVIEW_COMMANDS=(babysit)
 # The oro pipeline: one front door over the oro flow skills, reusing the ship and dev agents.
-ORO_COMMANDS=(oro)
+ORO_COMMANDS=(oro oro-help)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SCOPE="global"
@@ -383,5 +383,5 @@ else
   install_ponytail
 
   echo
-  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/oro, /ship, /fix, /dev, /babysit), caveman default, and ponytail."
+  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/oro, /oro-help, /ship, /fix, /dev, /babysit), caveman default, and ponytail."
 fi
