@@ -18,6 +18,8 @@ FLOW_SKILLS=(grill-with-docs grilling grill-me prototype to-spec to-tickets impl
   wait-what to-questionnaire wizard research handoff writing-for-agents setup-oro-skills bootstrap-domain-docs)
 # Verification skills from cursor/plugins pstack (Lauren Tan, MIT) and the Thermos quality review (Cursor, MIT).
 FLOW_SKILLS+=(create-verification-skill maintain-verification-skill thermo-nuclear-code-quality-review)
+# Proof skill generator (ours): invariants checked by Kani and proptest.
+FLOW_SKILLS+=(create-proof-skill)
 SKILLS+=("${FLOW_SKILLS[@]}")
 # The ship pipeline ships as agents + a slash command rather than a skill.
 # Agents are namespaced (oro-*) to avoid collisions in the global agents dir.

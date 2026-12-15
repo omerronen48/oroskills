@@ -55,6 +55,7 @@ Rules:
 - **`/setup-oro-skills`** — run first. Records the issue tracker (GitHub issues or local files), triage labels and where the glossary and ADRs live, then generates and commits a `verify-<app>` skill.
 - **`/bootstrap-domain-docs`** — an existing codebase with no `GLOSSARY.md` or ADRs: scans the code for terms and decisions, then grills you to confirm each.
 - **`/create-verification-skill`** — generates the `verify-<app>` skill on its own (setup already runs it).
+- **`/create-proof-skill`** — generates a `prove-<app>` skill: a ledger of invariants for the repo's pure logic, each checked by a machine (Kani proofs and proptest in Rust). `oro-tester` then writes invariants before examples.
 - **`/maintain-verification-skill`** — re-checks that skill and its feature map after the app has changed.
 
 ## /oro on-ramps (also usable on their own)
