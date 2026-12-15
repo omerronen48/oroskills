@@ -10,7 +10,7 @@ Example tests check the cases someone thought of. An **invariant** is a statemen
 
 A proof here is always machine-checked. A proof written in prose is a comment.
 
-Every run is an update: when `.claude/skills/prove-<app>/` exists, redo steps 1–4 against the current code, keep every existing ledger row and its ID, and change only what the code changed.
+Every run is an update: when `.claude/skills/prove-<app>/` exists, redo steps 1–5 against the current code, keep every existing ledger row and its ID, and change only what the code changed.
 
 ## 1. Find the provable cores
 
