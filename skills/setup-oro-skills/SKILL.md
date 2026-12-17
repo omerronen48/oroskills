@@ -1,7 +1,6 @@
 ---
 name: setup-oro-skills
 description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, domain doc layout, and a project verification skill that reviews use to drive the app. Run once before first use of the other engineering skills."
-disable-model-invocation: true
 ---
 
 # Setup oro skills

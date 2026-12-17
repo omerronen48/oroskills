@@ -53,6 +53,11 @@ for s in $(ls skills) $(ls pipelines/*/commands/ | grep '\.md$' | sed 's/\.md$//
   grep -qE "(\*\*|\`)/?$s([ \`*]|$)" "$H" || fail "/oro-help does not mention: $s"
 done
 
+# 4c. Skills that /oro or another skill calls through the Skill tool must be model-invocable.
+for s in setup-oro-skills create-verification-skill grill-with-docs wayfinder triage handoff to-spec to-tickets implement-spec retro; do
+  grep -q '^disable-model-invocation: true' "skills/$s/SKILL.md" && fail "$s is user-only but the flow calls it"
+done
+
 # 5. The lock recipe from the tdd skill works against the real kernel scripts.
 command -v jq >/dev/null || { echo "PASS: oro flow (lock recipe skipped: jq missing)"; exit 0; }
 K="$REPO/skills/loop-kernel"
