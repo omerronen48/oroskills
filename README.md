@@ -29,6 +29,7 @@ Flags:
 | `--copy` | Copy files instead of symlinking |
 | `--force` | Overwrite same-named skills/agents (and an existing statusline) |
 | `--refresh` | Re-link new files + re-copy hook scripts (skips statusline); used by the post-merge hook |
+| `--uninstall` | Remove everything `install.sh` added (skills, agents, commands, hooks, statusline); the ponytail plugin is left as-is |
 
 What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/oro-help` `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
 
@@ -239,10 +240,10 @@ skills/
   writing-plans-time/  SKILL.md  plan-template.md
   executing-plan-time/ SKILL.md
   caveman/             SKILL.md  caveman-hook.sh  caveman-state.sh  statusline-snippet.sh
-  blind-review/        SKILL.md                      # new: blind Standards + Spec review
+  blind-review/        SKILL.md                      # new: blind five-axis review (Standards, Spec, Quality, Minimal, Behaviour)
   bootstrap-domain-docs/ SKILL.md                    # new: glossary + ADRs from existing code
   tdd/                 SKILL.md  tests.md  mocking.md  # imported, changed to locked tests
-  <23 more flow skills>                              # imported from mattpocock/skills, see The oro flow
+  <26 more flow skills>                              # imported from mattpocock/skills and cursor/plugins, see The oro flow
   loop-kernel/         SKILL.md  goal-template.md  factory-checks-template  factory-run-template.md
                        factory-check.sh  test-guard.sh  mutate-check.sh  lessons-for.sh
                        guard-edits.sh  goal-stop.sh  pre-push-hook.sh      # hooks
@@ -269,7 +270,7 @@ tests/                    # script behavior tests run by .factory/checks (dev/, 
 statusline-command.sh     # emoji bar with the caveman chip
 install.sh
 LICENSE                   # MIT
-THIRD-PARTY-NOTICES.md    # licence for the skills imported from mattpocock/skills
+THIRD-PARTY-NOTICES.md    # licences for the skills imported from mattpocock/skills and cursor/plugins
 .factory/                 # this repo's own checks + run.md (loop-kernel §0)
 ```
 
