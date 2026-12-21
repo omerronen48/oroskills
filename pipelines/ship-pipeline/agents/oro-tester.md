@@ -12,6 +12,7 @@ The dispatcher names your mode.
 ## test-first (default)
 1. Read `.loop/goal.md` (if it exists) and the spec: `.pipeline/spec.md`, or the ticket and spec the dispatcher names instead. Do NOT read `.pipeline/changes.md` or any implementation for this task — there should be none yet.
 2. Read existing tests to match the repo's framework and style, and any test `exemplar:` the spec names.
+2a. If `.claude/skills/prove-*/SKILL.md` exists and the task touches a core it lists, follow its **Adding an invariant** section: write the behavior as an invariant first, add the row to its ledger, then the example tests of step 3. An invariant about code that does not exist yet is red like any other test.
 3. Write tests that pin the goal's behavior: the happy path, every edge case the spec names, and at least one failure or error case. Test through public interfaces, not implementation details. Use at least 2 distinct realistic inputs per behavior, so hard-coding one answer cannot pass.
 4. Run them. They must FAIL because the behavior is missing (an assertion failure, or a missing function or module). A syntax error or broken fixture in your own test is your bug: fix it and re-run.
 5. Write `.pipeline/test-results.md` with `## Test files` (one path per line), the command you ran, and the red output. When the dispatcher named a ticket instead of `.pipeline/spec.md`, put the same three things in your reply instead of that file.
