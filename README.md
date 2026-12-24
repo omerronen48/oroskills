@@ -78,42 +78,57 @@ Emoji bar installed and wired into `settings.json`:
 
 ## The oro flow
 
+![/oro flow: pick one of five on-ramps (idea, new multi-phase project, foggy effort, unknown bug, or incoming issues), confirm once at 'say go', then run unattended through isolated oro-spec-executor(s) to single or parallel stacked PR(s), /babysit, and retro](assets/oro-flow.svg)
+
 Skills imported from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `THIRD-PARTY-NOTICES.md`), wired to the loop kernel. `/oro` runs them end to end; each also works on its own.
 
 Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHub, GitLab or local files under `.scratch/`), the triage labels and where `GLOSSARY.md` and ADRs live, then generates and commits a `verify-<app>` skill that later reviews use to drive the app.
 
-| Skill | What it does |
+### Which `/oro` on-ramp should I pick?
+
+![/oro flows and skills map: compares all five /oro flows (Single Feature, New Project Multi-Phase, Unknown Bug, Incoming Issues, Foggy Wayfinder) across Interactive, Say Go, Plan, Build + Verify, Ship + Sync, and Finish with every skill and agent named](assets/oro-all-flows-skills.svg)
+
+| You have… | On-ramp branch | Interactive phase | Unattended output |
+|---|---|---|---|
+| **One feature or clear idea** | `grill-with-docs` | Sharpens the idea; updates `GLOSSARY.md` + ADRs (optional `prototype` detour) | 1 spec → tickets → isolated `oro-spec-executor` → **1 PR** |
+| **A new project or multi-phase build** (want **one** intense grill for all phases) | `project-time` + `grilling` + `domain-modeling` *(no-defer mode)* | 2-stage batched-frontier `grilling` settling macro architecture **and** every milestone's irreversible decisions, `GLOSSARY.md`, ADRs, and owned modules (optional `prototype`) | Phase DAG + shared context map → per phase: `to-spec` → `to-tickets` → `implement-spec` in parallel worktrees (when disjoint) → **1 stacked PR per phase** |
+| **A huge effort wrapped in fog** (too unclear to even slice phases yet) | `wayfinder` | Charts a map of decision tickets; resolves **1 decision per session** until fog clears | Once map is clear: `domain-modeling` → spec → tickets → **PR** |
+| **A bug whose cause is unknown** | `diagnosing-bugs` | Builds a tight red loop + root-cause diagnosis (optional Agent Team for competing hypotheses) | Skips spec/tickets → `fix/<slug>` locked regression test + fix → **1 PR** |
+| **Incoming issues or external PRs** | `triage` | Categorizes queue, verifies claims, writes `ready-for-agent` briefs; you pick which to build | Skips `to-spec` → builds picked issues → **1 PR** |
+
+| Skill | What it does (also usable standalone) |
 |---|---|
 | **grill-with-docs** | Interviews you until the idea is sharp; writes `GLOSSARY.md` and ADRs as it goes. `grill-me` is the same without the docs; `grilling` is the primitive both run. |
+| **project-time** | Project idea → technical roadmap with milestones, dependencies, and owned modules. In `/oro` multi-phase (and `/dev --auto`) runs in **no-defer mode** using `grilling` batched frontier rounds (macro + per-milestone) so all irreversible decisions settle in one session. |
 | **prototype** | Throwaway code that answers one design question. |
 | **to-spec** | The conversation → a spec on the tracker. No interview. |
 | **to-tickets** | Spec → thin end-to-end tickets with blocking links. |
 | **implement** | Builds one ticket or a small job in this session. |
-| **implement-spec** | Builds a whole spec: parallel implementers in worktrees, one integration branch. |
+| **implement-spec** | Builds a whole spec: shared `sonnet` explorer, Graphify overlap gate, `Workflow` script (or optional Builder Team) frontier in parallel worktrees, one integration branch. |
 | **tdd** | **Changed:** `oro-tester` writes each slice's tests, they are hash-locked, the coder makes them pass and cannot edit them. |
-| **blind-review** | **New:** Standards and Spec review by fresh subagents that see only the spec and the diff, with `[P0]`–`[P3]` findings. A Quality reviewer applies the thermo-nuclear rubric, a Minimal reviewer applies the ponytail ladder, and a Behaviour reviewer drives the app when the repo has a `verify-<app>` skill. Replaces his `code-review`. |
+| **blind-review** | **New:** Fresh held-out reviewers seeing only the spec and diff, tagging `[P0]`–`[P3]`. `sonnet` on Standards + Minimal (`ponytail`); `opus` on Spec + Quality (`thermo-nuclear`) + Behaviour (`verify-<app>`). Optional Review Team reconciles Quality vs. Minimal clashes. Replaces `code-review`. |
 | **create-verification-skill** | From [cursor/plugins](https://github.com/cursor/plugins) pstack (Lauren Tan). Generates a project-local `.claude/skills/verify-<app>/` skill: launch, doctor, drive, evidence, cleanup, plus a feature map. Run by `setup-oro-skills`. `maintain-verification-skill` keeps it honest as the app changes. |
 | **thermo-nuclear-code-quality-review** | From cursor/plugins Thermos (Cursor). A very strict maintainability review: structural simplification, the 1,000-line file rule, no spaghetti growth. Used as the Quality axis of `blind-review`; also works on its own. |
 | **pr** | Shapes the PR body. |
 | **retro** | **Changed:** also reads the kernel's findings, lessons, run history and human PR comments, and reuses the distiller's proposals. |
-| **wayfinder** | On-ramp: plans an effort too big for one session as a map of decision tickets. |
-| **diagnosing-bugs** | On-ramp: builds a loop that goes red on the bug, then finds the cause. |
+| **wayfinder** | On-ramp: plans a foggy effort too big for one session as a map of decision tickets (1 decision per session). |
+| **diagnosing-bugs** | On-ramp: builds a loop that goes red on the bug, then finds the cause (optional Agent Team for competing hypotheses). |
 | **triage** | On-ramp: moves incoming issues and external PRs to agent-ready briefs. |
 | **improve-codebase-architecture**, **codebase-design**, **domain-modeling** | Codebase health: find modules to deepen, design their interfaces, keep the glossary and ADRs. |
 | **bootstrap-domain-docs** | **New:** backfills `GLOSSARY.md` and ADRs for an existing codebase: scans the code for candidate terms and decisions, then runs `grill-with-docs` so you confirm each one. |
 | **wait-what**, **to-questionnaire**, **wizard**, **research**, **handoff**, **writing-for-agents** | Helpers. |
 
-### `/oro` — pick an on-ramp, get a PR
+### `/oro` — pick an on-ramp, get PR(s)
 
-1. **Pick the on-ramp** from a menu: an idea (`grill-with-docs`), a huge unclear effort (`wayfinder`), a bug (`diagnosing-bugs`), incoming issues (`triage`).
-2. **Run it with you.** This part is interactive. `wayfinder` resolves one decision per session, so re-run `/oro` until its map is clear.
-3. **Say go.** Everything after is unattended.
-4. **Plan:** `to-spec` → `to-tickets`, then a frozen `.loop/goal.md` checked by `oro-critic`. The bug path skips this.
-5. **Build & Verify:** `oro-spec-executor` runs `implement-spec` and full `factory-check.sh` verification in an isolated context (keeping the main session lean). Per ticket: locked tests from `oro-tester` → `oro-implementer` (`sonnet`, `opus` on attempt 3) → `test-guard.sh` → `blind-review` (with `Workflow` script orchestration when available). 3 attempts, then the ticket is parked and the rest carry on.
-6. **Wrap up:** docs sync (`GLOSSARY.md` and ADRs from the diff), the distiller, push (the pre-push hook enforces `.factory/checks` + `test-guard.sh` on push) and open the PR, post the **initial report** right away, then run `/babysit` and `retro`.
-7. **Report:** the PR, parked tickets, and the distiller's proposals immediately on PR open, followed by the `/babysit` outcome and `retro` proposals once quiet. Never merges.
+1. **Pick the on-ramp** from the 5-option menu: single feature (`grill-with-docs`), new multi-phase project (`project-time` + `grilling` + `domain-modeling`), huge unclear fog (`wayfinder`), unknown bug (`diagnosing-bugs`), or incoming issues (`triage`).
+2. **Run it with you.** Interactive. `wayfinder` resolves one decision per session; `project-time` runs in **no-defer mode** (2-stage batched `grilling`) so you only get grilled once for the whole roadmap.
+3. **Say go.** Last question — everything after is unattended.
+4. **Plan & Execute (isolated):**
+   - **Single-spec / bug / triage lane:** `to-spec` → `to-tickets` (bug skips planning) → frozen `.loop/goal.md` + `oro-critic` → `oro-spec-executor` runs `implement-spec` and full `factory-check.sh` Verify in an isolated context (per ticket: `oro-tester` locked tests → `oro-implementer` `sonnet`→`opus` → `test-guard.sh` → non-blocking `blind-review`, 3 attempts) → docs sync (`GLOSSARY.md`/ADRs) → Distill → push (pre-push hook enforces `.factory/checks`) & open PR → **immediate initial report**.
+   - **Multi-phase project lane:** publishes a phase DAG on the tracker + 1× shared `.loop/context-map.md`, then works the phase frontier in waves — dispatching parallel `oro-spec-executor`s in isolated worktrees when sibling phases own disjoint modules (serializing when overlapping or fanning in). Each phase runs the full `to-spec` → `to-tickets` → `oro-critic` → `implement-spec` → Verify → docs sync chain against the live codebase, opens its own **stacked PR** targeting its parent phase's branch, and reports immediately; parked phases don't block unblocked sibling phases; `/babysit --once` ticks open PRs between waves; Distill runs once at the end.
+5. **Wrap up:** full `/babysit <PR ...>` until CI and bots are quiet, then `retro`, then final wrap-up (all PRs in merge order, parked items, proposals). **Never merges.**
 
-`--climb` adds the final hill-climb; it is off otherwise.
+Re-running `/oro <spec or roadmap ref>` skips completed tickets/phases (including phases with an open green `pr-open` PR) and builds only the remaining open frontier. Flags: `--climb` adds the final hill-climb; `--team` flips from default isolated `oro-spec-executor` subagents into lead-owned Agent Team mode (requires interactive session + `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`; runs one phase at a time with Builder/Review Teams).
 
 Not sure which to run? `/oro-help` prints a flow diagram and when to use each command and skill; `/oro-help <name>` shows one item. The flow test fails if a shipped skill or command is missing from it.
 
@@ -121,16 +136,15 @@ Not sure which to run? `/oro-help` prints a flow diagram and when to use each co
 
 ### Which door?
 
-| Situation | Door | Discipline you get |
+| Situation | Door | Why this door |
 |---|---|---|
-| Trivial edit (rename, typo, one-liner) | none — just ask | judgment |
-| New work, or anything that starts unclear | `/oro` | on-ramp picker, then spec → tickets → locked-test build → blind review → PR |
-| Single bug | `/fix` | repro-test-first, stacked branch, full-suite regression guard |
-| Punch-list of small fixes/chores | `/fix` | branch per fix, regression guard after each |
-| One small self-contained feature | `/ship` | planner→tester→coder→reviewer on a `ship/<slug>` branch (fast lane: tests-first, no worktree) |
-| Feature worth a spec + plan | chain: `brainstorming-time` → `writing-plans-time` → `executing-plan-time` | worktree, parallel waves, TDD-before-commit, per-task review |
-| New project / multi-feature roadmap | `project-time`, then `/dev` | roadmap loop; `--auto` for unattended runs |
-| Open PR has red CI / review comments | `/babysit` (runs automatically after every pipeline PR) | loops until bots are quiet + CI green: fix-and-push or push back, then notifies you |
+| Trivial edit (rename, typo, one-liner) | none — just ask | Fastest; no ceremony needed |
+| Known bug, or punch-list of small fixes | `/fix` | Repro-test-first, stacked branch per fix, full-suite regression guard |
+| One small self-contained feature (no saved spec) | `/ship` | Deliberate fast lane: planner → locked tester → coder → reviewer, no worktree |
+| Single feature, unknown bug, incoming issues, foggy effort, **or new multi-phase project (preferred)** | `/oro` | 5 on-ramps, tracker specs/tickets, `GLOSSARY.md`/ADRs, isolated `oro-spec-executor`, 5-axis `blind-review`, parallel/stacked phase PRs, `retro` |
+| Feature where you want manual control between spec, plan, and execute | chain: `brainstorming-time` → `writing-plans-time` → `executing-plan-time` | Explicit human gates between spec, wave plan, and worktree execution |
+| Headless cron / overnight unattended roadmap with `--design` mockups & auto-resume | `/dev --auto` | Runs the classic chain via `claude -p` with cron dead-man's resume guard (`dev-resume-guard.sh`) |
+| Open PR has red CI / review comments | `/babysit` (runs automatically after every pipeline PR) | Loops until bots are quiet + CI green: fix-and-push or push back, then notifies you |
 
 Every door stops before merge — a human merges, always. Every PR a pipeline opens is then handed to `/babysit`, which works the review feedback until the PR is quiet and notifies you for that decision.
 
@@ -255,7 +269,7 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
   fix-pipeline/
     commands/  fix.md          # reuses ship-pipeline's oro-coder/tester/reviewer
   oro-pipeline/
-    agents/    oro-spec-executor.md                 # isolates /oro Build + Verify from the main session
+    agents/    oro-spec-executor.md                 # isolates /oro Build + Verify (and parallel multi-phase runs)
     commands/  oro.md          # front door over the flow skills; reuses ship + dev agents
                oro-help.md     # prints the diagram and when to use what
   review-pipeline/
@@ -266,7 +280,7 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
     commands/  dev.md
     memory-protocol.md  RUNBOOK-autonomous-dev.md  dev-resume-guard.sh
     no-merge-settings.json    # deny-merge permissions for unattended runs
-assets/                   # flow.svg (the diagram above)
+assets/                   # flow.svg (all doors) + oro-flow.svg (/oro map) + oro-all-flows-skills.svg (skills per flow)
 tests/                    # script behavior tests run by .factory/checks (dev/, loop/, oro/)
 statusline-command.sh     # emoji bar with the caveman chip
 install.sh

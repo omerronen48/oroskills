@@ -98,6 +98,7 @@ Each milestone is sized so it can be fed to [[brainstorming-time]] as a single "
 - **Scope in:** bullets.
 - **Scope out:** bullets (especially carve-outs that look in-scope).
 - **Already decided at roadmap level:** the architectural decisions this milestone inherits — these are NOT to be re-opened in its brainstorm.
+- **Owned modules / paths:** top-level modules or directories this milestone owns (used to verify disjointness before running sibling phases in parallel).
 - **Open questions for brainstorming-time:** the questions deliberately deferred to the feature-level brainstorm.
 - **Depends on:** [M<k>, ...] or "none".
 - **Definition of done:** the observable signal that this milestone is complete.
@@ -125,6 +126,18 @@ Fix in place. Don't loop on self-review.
 > "Roadmap written to `<path>`. Please review and tell me if you want changes before I name the first milestone for `brainstorming-time`."
 
 Loop until the user approves. Then output the hand-off line — do NOT invoke `brainstorming-time` yourself.
+
+## No-defer mode (under `/oro` multi-phase or `/dev --auto`)
+
+When invoked from `/oro` (new-project / multi-phase on-ramp) or `/dev --auto` interactive bootstrap, the user wants **one intense upfront grill for all phases** so the entire unattended run finishes without halting on escalations:
+
+- **Use `grilling` batched frontier rounds (override 1-question-at-a-time):** call the Skill tool with "grilling" and ask the whole unblocked decision frontier in numbered rounds (`Q1, Q2, …` with `➡️ recommended answer` worded so `"yes"` accepts the batch), dispatching fresh read-only subagents for any repo/env facts instead of asking the user.
+- **Two-stage interrogation in one session:**
+  1. **Macro project tree:** settle all 11 topic branches (vision, scope-out, runtime, stack, architecture, data spine, external deps, non-functionals, deployment, milestone slicing, risks) and make **`Owned modules / paths`** explicit on every milestone so `/oro` can verify disjointness for parallel phase worktrees.
+  2. **Per-milestone stress-test:** before roadmap approval, walk the design tree of **every milestone** — user flows, API/schema contracts, auth/permissions, failure modes, and cross-milestone interfaces — until the frontier is completely empty. Throwaway "prototype" exploration (bridged by "handoff" and discarded before production work) is an explicit exception to `<HARD-GATE>` above when a UI or state model cannot be settled in prose; production scaffolding still waits for roadmap approval.
+- **Zero deferred irreversible decisions:** leave **zero irreversible items** in `Open questions deferred to milestone brainstorms` (only reversible implementation details may remain open).
+- **Record domain docs inline (under `/oro`):** call the Skill tool with "domain-modeling" as domain terms and hard-to-reverse decisions land so `GLOSSARY.md` and ADRs are committed during this single grill.
+- **Terminal hand-off under `/oro`:** once the user approves the roadmap, skip the standalone `Use brainstorming-time on milestone M1` hand-off line and return control to `/oro` Step 3.
 
 ## Memory protocol (when run under /dev)
 
