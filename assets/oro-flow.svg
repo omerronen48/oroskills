@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 800" width="1260" height="800" role="img" aria-label="/oro flow: choose one of five interactive on-ramps (idea via grill-with-docs, new multi-phase project via project-time and domain-modeling, foggy huge effort via wayfinder, unknown bug via diagnosing-bugs, or incoming issues via triage), confirm once at 'say go', then run unattended through isolated oro-spec-executor(s) to single or parallel stacked PRs, immediate initial reports, /babysit, retro, and human merge decision.">
+<defs>
+<filter id="rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1260" height="800"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+<marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/></marker>
+</defs>
+<rect width="1260" height="800" rx="16" fill="#ffffff"/>
+
+<!-- Title -->
+<text x="630" y="42" font-size="24" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">/oro flow: pick an on-ramp, grill once, ship unattended to PR(s)</text>
+
+<!-- Column headers -->
+<text x="142" y="76" font-size="14" text-anchor="middle" fill="#555" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">when you have…</text>
+<text x="430" y="76" font-size="14" text-anchor="middle" fill="#555" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">interactive on-ramp (with you)</text>
+<text x="828" y="76" font-size="14" text-anchor="middle" fill="#555" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">unattended build &amp; PR(s)</text>
+<text x="1142" y="76" font-size="14" text-anchor="middle" fill="#555" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">post-PR &amp; merge</text>
+
+<!-- Row 1: Single feature / idea -->
+<rect x="28" y="92" width="228" height="72" rx="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="142" y="122" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">one feature / idea</text>
+<text x="142" y="144" font-size="12" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">1 spec → 1 PR</text>
+<path d="M260 128 L294 128" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="302" y="92" width="256" height="72" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="430" y="122" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">grill-with-docs</text>
+<text x="430" y="144" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">GLOSSARY + ADRs (opt: prototype)</text>
+
+<!-- Row 2: Bug -->
+<rect x="28" y="182" width="228" height="72" rx="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="142" y="212" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">bug (cause unknown)</text>
+<text x="142" y="234" font-size="12" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">known bug? use /fix instead</text>
+<path d="M260 218 L294 218" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="302" y="182" width="256" height="72" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="430" y="212" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">diagnosing-bugs</text>
+<text x="430" y="234" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">red loop + opt. hypothesis Team</text>
+
+<!-- Row 3: Incoming issues -->
+<rect x="28" y="272" width="228" height="72" rx="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="142" y="302" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">incoming issues / PRs</text>
+<text x="142" y="324" font-size="12" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">external queue → briefs</text>
+<path d="M260 308 L294 308" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="302" y="272" width="256" height="72" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="430" y="302" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">triage</text>
+<text x="430" y="324" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">pick ready-for-agent issues</text>
+
+<!-- Row 4: Huge unclear fog -->
+<rect x="28" y="362" width="228" height="72" rx="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="142" y="392" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">huge &amp; wrapped in fog</text>
+<text x="142" y="414" font-size="12" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">too fuzzy to slice yet</text>
+<path d="M260 398 L294 398" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="302" y="362" width="256" height="72" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="430" y="392" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">wayfinder</text>
+<text x="430" y="414" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">1 decision/session → map clear</text>
+
+<!-- Row 5: New project / multi-phase -->
+<rect x="28" y="466" width="228" height="96" rx="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2.5" filter="url(#rough)"/>
+<text x="142" y="498" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">new project /</text>
+<text x="142" y="518" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">multi-phase build</text>
+<text x="142" y="542" font-size="12" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">1 big grill → stacked PRs</text>
+<path d="M260 514 L294 514" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="302" y="466" width="256" height="96" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2.5" filter="url(#rough)"/>
+<text x="430" y="493" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">project-time + grilling</text>
+<text x="430" y="513" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">+ domain-modeling</text>
+<text x="430" y="535" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">2-stage no-defer grill (macro + phases)</text>
+<text x="430" y="553" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">GLOSSARY + ADRs + owned modules</text>
+
+<!-- Gate: "Say go" -->
+<rect x="594" y="92" width="46" height="470" rx="12" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="617" y="327" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" transform="rotate(-90 617 327)" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">say "go" — last question (unattended →)</text>
+
+<!-- Arrows from on-ramps to gate -->
+<path d="M560 128 L590 128" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M560 218 L590 218" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M560 308 L590 308" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M560 398 L590 398" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M560 514 L590 514" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+
+<!-- Unattended Lane A: Single-spec / bug / triage -->
+<path d="M642 225 L670 225" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="676" y="92" width="320" height="268" rx="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="836" y="120" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">Single-Spec / Bug Lane</text>
+<text x="836" y="144" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">1. to-spec → to-tickets → oro-critic</text>
+<text x="836" y="162" font-size="11.5" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">(bug skips planning; triage skips to-spec)</text>
+<rect x="692" y="174" width="288" height="118" rx="10" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="1.5" filter="url(#rough)"/>
+<text x="836" y="195" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">oro-spec-executor (isolated ctx)</text>
+<text x="836" y="216" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• 1× sonnet explorer + Graphify overlap</text>
+<text x="836" y="235" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• Workflow scripts / nested subagents</text>
+<text x="836" y="254" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• oro-tester (lock) → sonnet → blind-review</text>
+<text x="836" y="273" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• 4-axis integration + full factory-check</text>
+<text x="836" y="314" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">2. docs sync → Distill → push &amp; open PR</text>
+<text x="836" y="336" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">3. Immediate initial report (pre-babysit)</text>
+
+<!-- Unattended Lane B: Multi-phase project -->
+<path d="M642 480 L670 480" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="676" y="378" width="320" height="240" rx="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2.5" filter="url(#rough)"/>
+<text x="836" y="406" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">Multi-Phase Project Lane</text>
+<text x="836" y="428" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">phase DAG on tracker + 1× shared context map</text>
+<!-- Mini DAG inside Lane B -->
+<rect x="694" y="442" width="76" height="44" rx="8" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="1.5" filter="url(#rough)"/>
+<text x="732" y="462" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">P1</text>
+<text x="732" y="478" font-size="10.5" text-anchor="middle" fill="#444" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">→ PR #1</text>
+<path d="M772 456 L804 448" fill="none" stroke="#1e1e1e" stroke-width="1.8" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M772 472 L804 494" fill="none" stroke="#1e1e1e" stroke-width="1.8" marker-end="url(#ah)" filter="url(#rough)"/>
+<rect x="810" y="434" width="168" height="36" rx="8" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="1.5" filter="url(#rough)"/>
+<text x="894" y="457" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">P2 (worktree) → PR #2</text>
+<rect x="810" y="478" width="168" height="36" rx="8" fill="#e6fcf5" stroke="#1e1e1e" stroke-width="1.5" filter="url(#rough)"/>
+<text x="894" y="501" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">P3 (parallel!) → PR #3</text>
+<text x="836" y="536" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• per phase: to-spec → to-tickets → implement-spec</text>
+<text x="836" y="555" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• parallel when module-disjoint; else stacked</text>
+<text x="836" y="574" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• parked phase won't block sibling phases</text>
+<text x="836" y="594" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• /babysit --once between waves → Distill</text>
+
+<!-- Arrows to Post-PR finish -->
+<path d="M998 225 Q1022 225 1044 260" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+<path d="M998 498 Q1022 498 1044 330" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+
+<!-- Post-PR column -->
+<rect x="1050" y="196" width="184" height="172" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="1142" y="228" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">/babysit</text>
+<text x="1142" y="254" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">handles CI + bot &amp;</text>
+<text x="1142" y="274" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">human comments</text>
+<text x="1142" y="294" font-size="12.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">across all open PRs</text>
+<text x="1142" y="340" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">↻ until quiet</text>
+
+<path d="M1142 372 L1142 406" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+
+<rect x="1050" y="412" width="184" height="72" rx="12" fill="#e7f5ff" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="1142" y="442" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">retro</text>
+<text x="1142" y="464" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">proposes lessons/diffs</text>
+
+<path d="M1142 488 L1142 522" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#ah)" filter="url(#rough)"/>
+
+<rect x="1050" y="528" width="184" height="90" rx="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" filter="url(#rough)"/>
+<text x="1142" y="558" font-size="15" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">🔔 you decide</text>
+<text x="1142" y="580" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">review &amp; merge PRs</text>
+<text x="1142" y="598" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">approve proposals</text>
+
+<!-- Resumability callout under left column -->
+<rect x="28" y="580" width="530" height="40" rx="10" fill="#fff9db" stroke="#1e1e1e" stroke-width="1.5" stroke-dasharray="6 5" filter="url(#rough)"/>
+<text x="293" y="605" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">Resumable: re-run /oro &lt;ref&gt; to skip done/pr-open items &amp; finish the rest</text>
+
+<!-- Bottom loop-kernel bar -->
+<rect x="28" y="646" width="1206" height="122" rx="12" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="8 6" filter="url(#rough)"/>
+<text x="631" y="678" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">loop-kernel guarantees preserved across every single-spec and multi-phase run</text>
+<text x="631" y="706" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• tests written first &amp; hash-locked by oro-tester (never edited by coder)   • held-out blind-review (5 axes; never a fork of author)</text>
+<text x="631" y="730" font-size="13.5" text-anchor="middle" fill="#1e1e1e" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">• fresh retries with ## Diagnosis (sonnet → sonnet → opus, cap 3)   • pre-push hook owns .factory/checks (no double runs)   • never merges</text>
+<text x="631" y="754" font-size="12.5" text-anchor="middle" fill="#555" font-family="'Comic Sans MS','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue',cursive">Default: isolated subagents / Workflow (2-level parallel)   ·   Pass --team (with Agent Teams enabled) to flip into lead-owned Agent Team mode</text>
+</svg>

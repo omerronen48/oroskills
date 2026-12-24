@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 812" width="1280" height="812" role="img" aria-label="/oro flows and skills map: compares all five /oro flows (Single Feature, New Project Multi-Phase, Unknown Bug, Incoming Issues, and Foggy Wayfinder) across Interactive On-Ramp, Say Go gate, Plan, Build + Verify, Ship + Sync, and Finish, naming every skill and agent used at each stage.">
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1.5 1.5 L8.5 5 L1.5 8.5" fill="none" stroke="#495057" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<rect width="1280" height="812" rx="16" fill="#ffffff"/>
+
+<!-- Header -->
+<text x="640" y="38" font-size="22" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">/oro Flows &amp; Skills Map — Every On-Ramp and the Exact Skills It Runs</text>
+<text x="640" y="60" font-size="13" text-anchor="middle" fill="#666" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Dashed orange line = the single "Run the rest unattended?" gate · Everything to the right runs hands-off · Nothing ever auto-merges</text>
+
+<!-- Column headers -->
+<text x="115" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">FLOW &amp; WHEN TO USE</text>
+<text x="315" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#1971c2" font-family="ui-sans-serif, system-ui, sans-serif">1. INTERACTIVE (YOU)</text>
+<text x="530" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">2. PLAN (AUTO)</text>
+<text x="748" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">3. BUILD + VERIFY (ISOLATED)</text>
+<text x="968" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">4. SHIP + SYNC</text>
+<text x="1168" y="90" font-size="12" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">5. FINISH (YOU MERGE)</text>
+
+<!-- Vertical "Say go" gate divider -->
+<line x1="422" y1="98" x2="422" y2="718" stroke="#f08c00" stroke-width="2.2" stroke-dasharray="6 4"/>
+<rect x="390" y="96" width="64" height="20" rx="10" fill="#fff4e6" stroke="#f08c00" stroke-width="1.3"/>
+<text x="422" y="110" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d9480f" font-family="ui-sans-serif, system-ui, sans-serif">SAY "GO"</text>
+
+<!-- ================= ROW 1: Single Feature ================= -->
+<g transform="translate(0, 122)">
+  <rect x="20" y="0" width="188" height="106" rx="10" fill="#fff9db" stroke="#f08c00" stroke-width="1.5"/>
+  <text x="114" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">1. Single Feature</text>
+  <text x="114" y="48" font-size="11.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">One feature or clear idea</text>
+  <rect x="44" y="64" width="140" height="24" rx="12" fill="#ffffff" stroke="#e9ecef" stroke-width="1"/>
+  <text x="114" y="80" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">Output: 1 PR</text>
+
+  <rect x="224" y="0" width="182" height="106" rx="10" fill="#e7f5ff" stroke="#339af0" stroke-width="1.5"/>
+  <text x="315" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">grill-with-docs</text>
+  <text x="315" y="46" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• grilling (frontier rounds)</text>
+  <text x="315" y="66" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (docs)</text>
+  <text x="315" y="86" font-size="11" text-anchor="middle" fill="#666" font-family="ui-sans-serif, system-ui, sans-serif">• opt: prototype + handoff</text>
+
+  <path d="M408 53 L436 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="440" y="0" width="180" height="106" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="530" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">to-spec</text>
+  <text x="530" y="52" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">to-tickets</text>
+  <text x="530" y="76" font-size="12" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">.loop/goal.md + oro-critic</text>
+
+  <path d="M622 53 L640 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="644" y="0" width="208" height="106" rx="10" fill="#ebfbee" stroke="#40c057" stroke-width="1.6"/>
+  <text x="748" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">oro-spec-executor (or --team)</text>
+  <text x="748" y="42" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• implement-spec (Workflow)</text>
+  <text x="748" y="61" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• tdd: oro-tester → sonnet coder</text>
+  <text x="748" y="80" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• blind-review (2 + 4 axes)</text>
+  <text x="748" y="97" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• Verify + mutate-check</text>
+
+  <path d="M854 53 L872 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="876" y="0" width="184" height="106" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="968" y="26" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (sync)</text>
+  <text x="968" y="47" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• oro-distiller</text>
+  <text x="968" y="68" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• pr + pre-push hook</text>
+  <text x="968" y="89" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">• immediate PR report</text>
+
+  <path d="M1062 53 L1080 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="1084" y="0" width="176" height="106" rx="10" fill="#fff0f6" stroke="#f06595" stroke-width="1.5"/>
+  <text x="1172" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">/babysit (CI + bots)</text>
+  <text x="1172" y="52" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">retro (proposals)</text>
+  <text x="1172" y="82" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">🔔 You merge PR</text>
+</g>
+
+<!-- ================= ROW 2: New Project (Multi-Phase) ================= -->
+<g transform="translate(0, 240)">
+  <rect x="20" y="0" width="188" height="122" rx="10" fill="#fff9db" stroke="#e8590c" stroke-width="2.2"/>
+  <text x="114" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">2. New Project</text>
+  <text x="114" y="42" font-size="12" font-weight="600" text-anchor="middle" fill="#d9480f" font-family="ui-sans-serif, system-ui, sans-serif">(Multi-Phase)</text>
+  <text x="114" y="62" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">1 intense grill → all phases</text>
+  <rect x="34" y="78" width="160" height="26" rx="13" fill="#ffffff" stroke="#e9ecef" stroke-width="1"/>
+  <text x="114" y="95" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">Output: stacked PRs</text>
+
+  <rect x="224" y="0" width="182" height="122" rx="10" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+  <text x="315" y="21" font-size="12" font-weight="700" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">project-time (no-defer)</text>
+  <text x="315" y="41" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• grilling (1: macro tree)</text>
+  <text x="315" y="59" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• grilling (2: per-phase tree)</text>
+  <text x="315" y="77" font-size="11" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (docs)</text>
+  <text x="315" y="95" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• owned modules + deps</text>
+  <text x="315" y="112" font-size="10.5" text-anchor="middle" fill="#666" font-family="ui-sans-serif, system-ui, sans-serif">• opt: prototype + handoff</text>
+
+  <path d="M408 61 L436 61" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="440" y="0" width="180" height="122" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="530" y="26" font-size="12" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">Phase DAG + Map</text>
+  <text x="530" y="48" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• P1 → P2 ∥ P3 milestones</text>
+  <text x="530" y="68" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• 1× shared context map</text>
+  <text x="530" y="88" font-size="11.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• Graphify overlap gate</text>
+  <text x="530" y="108" font-size="11" text-anchor="middle" fill="#666" font-family="ui-sans-serif, system-ui, sans-serif">disjoint → parallel worktrees</text>
+
+  <path d="M622 61 L640 61" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="644" y="0" width="208" height="122" rx="10" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+  <text x="748" y="21" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">Per Phase: oro-spec-executor</text>
+  <text x="748" y="40" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• to-spec (on live codebase!)</text>
+  <text x="748" y="59" font-size="11.5" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• to-tickets + oro-critic</text>
+  <text x="748" y="78" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• implement-spec + tdd</text>
+  <text x="748" y="96" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• blind-review + Verify</text>
+  <text x="748" y="113" font-size="10.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">(--team runs 1 phase at a time)</text>
+
+  <path d="M854 61 L872 61" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="876" y="0" width="184" height="122" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="968" y="24" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (per phase)</text>
+  <text x="968" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• pr + pre-push hook</text>
+  <text x="968" y="64" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">• stacked PR #1, #2, #3</text>
+  <text x="968" y="84" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• /babysit --once per wave</text>
+  <text x="968" y="104" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• oro-distiller (1× at end)</text>
+
+  <path d="M1062 61 L1080 61" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="1084" y="0" width="176" height="122" rx="10" fill="#fff0f6" stroke="#f06595" stroke-width="1.5"/>
+  <text x="1172" y="32" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">/babysit all PRs</text>
+  <text x="1172" y="56" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">retro (1×)</text>
+  <text x="1172" y="88" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">🔔 Merge stack</text>
+  <text x="1172" y="106" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">PR #1 → #2 → #3</text>
+</g>
+
+<!-- ================= ROW 3: Unknown Bug ================= -->
+<g transform="translate(0, 374)">
+  <rect x="20" y="0" width="188" height="104" rx="10" fill="#fff9db" stroke="#f08c00" stroke-width="1.5"/>
+  <text x="114" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">3. Unknown Bug</text>
+  <text x="114" y="46" font-size="11.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">Cause unknown (known? /fix)</text>
+  <rect x="44" y="62" width="140" height="24" rx="12" fill="#ffffff" stroke="#e9ecef" stroke-width="1"/>
+  <text x="114" y="78" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">Output: 1 fix PR</text>
+
+  <rect x="224" y="0" width="182" height="104" rx="10" fill="#e7f5ff" stroke="#339af0" stroke-width="1.5"/>
+  <text x="315" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">diagnosing-bugs</text>
+  <text x="315" y="46" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• tight red repro loop</text>
+  <text x="315" y="66" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• ranked hypotheses</text>
+  <text x="315" y="86" font-size="11" text-anchor="middle" fill="#666" font-family="ui-sans-serif, system-ui, sans-serif">• opt: Agent Team probes</text>
+
+  <path d="M408 52 L436 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="440" y="0" width="180" height="104" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="530" y="34" font-size="11.5" text-anchor="middle" fill="#868e96" font-family="ui-sans-serif, system-ui, sans-serif">skips to-spec</text>
+  <text x="530" y="54" font-size="11.5" text-anchor="middle" fill="#868e96" font-family="ui-sans-serif, system-ui, sans-serif">skips to-tickets</text>
+  <text x="530" y="78" font-size="11.5" font-weight="600" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">.loop/goal.md from diagnosis</text>
+
+  <path d="M622 52 L640 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="644" y="0" width="208" height="104" rx="10" fill="#ebfbee" stroke="#40c057" stroke-width="1.6"/>
+  <text x="748" y="23" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">oro-spec-executor (bug)</text>
+  <text x="748" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• fix/&lt;slug&gt; (no fan-out)</text>
+  <text x="748" y="64" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• oro-tester (lock) → oro-coder</text>
+  <text x="748" y="84" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• test-guard + blind-review</text>
+
+  <path d="M854 52 L872 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="876" y="0" width="184" height="104" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="968" y="26" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (sync)</text>
+  <text x="968" y="47" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• oro-distiller</text>
+  <text x="968" y="68" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• pr + pre-push hook</text>
+  <text x="968" y="89" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">• immediate PR report</text>
+
+  <path d="M1062 52 L1080 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="1084" y="0" width="176" height="104" rx="10" fill="#fff0f6" stroke="#f06595" stroke-width="1.5"/>
+  <text x="1172" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">/babysit (CI + bots)</text>
+  <text x="1172" y="52" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">retro (proposals)</text>
+  <text x="1172" y="80" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">🔔 You merge PR</text>
+</g>
+
+<!-- ================= ROW 4: Incoming Issues ================= -->
+<g transform="translate(0, 490)">
+  <rect x="20" y="0" width="188" height="104" rx="10" fill="#fff9db" stroke="#f08c00" stroke-width="1.5"/>
+  <text x="114" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">4. Incoming Issues</text>
+  <text x="114" y="46" font-size="11.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">External issues / PR queue</text>
+  <rect x="44" y="62" width="140" height="24" rx="12" fill="#ffffff" stroke="#e9ecef" stroke-width="1"/>
+  <text x="114" y="78" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">Output: 1 PR</text>
+
+  <rect x="224" y="0" width="182" height="104" rx="10" fill="#e7f5ff" stroke="#339af0" stroke-width="1.5"/>
+  <text x="315" y="24" font-size="12" font-weight="700" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">triage</text>
+  <text x="315" y="46" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• verify claims + grill if needed</text>
+  <text x="315" y="66" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• write ready-for-agent briefs</text>
+  <text x="315" y="86" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• you pick which to build</text>
+
+  <path d="M408 52 L436 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="440" y="0" width="180" height="104" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="530" y="30" font-size="11.5" text-anchor="middle" fill="#868e96" font-family="ui-sans-serif, system-ui, sans-serif">skips to-spec (brief = spec)</text>
+  <text x="530" y="54" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">to-tickets (if big)</text>
+  <text x="530" y="78" font-size="11.5" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">.loop/goal.md + oro-critic</text>
+
+  <path d="M622 52 L640 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="644" y="0" width="208" height="104" rx="10" fill="#ebfbee" stroke="#40c057" stroke-width="1.6"/>
+  <text x="748" y="23" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">oro-spec-executor (or --team)</text>
+  <text x="748" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• implement-spec (Workflow)</text>
+  <text x="748" y="64" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• tdd: oro-tester → sonnet coder</text>
+  <text x="748" y="84" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• blind-review + Verify</text>
+
+  <path d="M854 52 L872 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="876" y="0" width="184" height="104" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="968" y="26" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (sync)</text>
+  <text x="968" y="47" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• oro-distiller</text>
+  <text x="968" y="68" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• pr + pre-push hook</text>
+  <text x="968" y="89" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">• immediate PR report</text>
+
+  <path d="M1062 52 L1080 52" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="1084" y="0" width="176" height="104" rx="10" fill="#fff0f6" stroke="#f06595" stroke-width="1.5"/>
+  <text x="1172" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">/babysit (CI + bots)</text>
+  <text x="1172" y="52" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">retro (proposals)</text>
+  <text x="1172" y="80" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">🔔 You merge PR</text>
+</g>
+
+<!-- ================= ROW 5: Foggy / Wayfinder ================= -->
+<g transform="translate(0, 606)">
+  <rect x="20" y="0" width="188" height="106" rx="10" fill="#fff9db" stroke="#f08c00" stroke-width="1.5"/>
+  <text x="114" y="24" font-size="14" font-weight="700" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">5. Foggy / R&amp;D</text>
+  <text x="114" y="45" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">Too murky to plan in 1 sitting</text>
+  <rect x="34" y="62" width="160" height="24" rx="12" fill="#ffffff" stroke="#e9ecef" stroke-width="1"/>
+  <text x="114" y="78" font-size="11" font-weight="600" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">Decision map → PR</text>
+
+  <rect x="224" y="0" width="182" height="106" rx="10" fill="#e7f5ff" stroke="#339af0" stroke-width="1.5"/>
+  <text x="315" y="23" font-size="12" font-weight="700" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">wayfinder (N sessions)</text>
+  <text x="315" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• research (AFK subagents)</text>
+  <text x="315" y="63" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• grilling / prototype / task</text>
+  <text x="315" y="83" font-size="11" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">• 1 decision/session till clear</text>
+  <text x="315" y="99" font-size="10.5" text-anchor="middle" fill="#1864ab" font-family="ui-sans-serif, system-ui, sans-serif">then domain-modeling</text>
+
+  <path d="M408 53 L436 53" stroke="#495057" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+
+  <rect x="440" y="0" width="180" height="106" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="530" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">to-spec</text>
+  <text x="530" y="52" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">to-tickets</text>
+  <text x="530" y="76" font-size="12" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">.loop/goal.md + oro-critic</text>
+
+  <path d="M622 53 L640 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="644" y="0" width="208" height="106" rx="10" fill="#ebfbee" stroke="#40c057" stroke-width="1.6"/>
+  <text x="748" y="23" font-size="12" font-weight="700" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">oro-spec-executor (or --team)</text>
+  <text x="748" y="44" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• implement-spec (Workflow)</text>
+  <text x="748" y="64" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• tdd: oro-tester → sonnet coder</text>
+  <text x="748" y="84" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• blind-review + Verify</text>
+
+  <path d="M854 53 L872 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="876" y="0" width="184" height="106" rx="10" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.4"/>
+  <text x="968" y="26" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• domain-modeling (sync)</text>
+  <text x="968" y="47" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• oro-distiller</text>
+  <text x="968" y="68" font-size="11.5" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">• pr + pre-push hook</text>
+  <text x="968" y="89" font-size="11.5" font-weight="600" text-anchor="middle" fill="#2b8a3e" font-family="ui-sans-serif, system-ui, sans-serif">• immediate PR report</text>
+
+  <path d="M1062 53 L1080 53" stroke="#495057" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <rect x="1084" y="0" width="176" height="106" rx="10" fill="#fff0f6" stroke="#f06595" stroke-width="1.5"/>
+  <text x="1172" y="28" font-size="12" font-weight="600" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">/babysit (CI + bots)</text>
+  <text x="1172" y="52" font-size="12" text-anchor="middle" fill="#1e1e1e" font-family="ui-sans-serif, system-ui, sans-serif">retro (proposals)</text>
+  <text x="1172" y="80" font-size="12.5" font-weight="700" text-anchor="middle" fill="#c2255c" font-family="ui-sans-serif, system-ui, sans-serif">🔔 You merge PR</text>
+</g>
+
+<!-- Footer legend -->
+<rect x="20" y="730" width="1240" height="62" rx="10" fill="#f8f9fa" stroke="#dee2e6" stroke-width="1.2"/>
+<text x="640" y="754" font-size="12" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">Every flow honors loop-kernel: oro-tester writes &amp; locks tests first · held-out blind-review (sonnet Standards/Minimal, opus Spec/Quality/Behaviour)</text>
+<text x="640" y="776" font-size="12" text-anchor="middle" fill="#495057" font-family="ui-sans-serif, system-ui, sans-serif">3 attempts (fresh Diagnosis, opus on #3) · full factory-check.sh before Distill · --team flips Build+Review to lead Agent Teams · never merges</text>
+</svg>
