@@ -8,7 +8,7 @@ Two-axis review of the changes since a fixed point:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating ticket / spec?
 
-Two more axes always run unless the caller asks for Standards and Spec only:
+Two more axes always run unless excluded by the caller's explicit axis list:
 
 - **Quality**: is this the simplest structure the change could have? It applies the `thermo-nuclear-code-quality-review` rubric.
 - **Minimal**: is every line needed? It applies the ponytail least-code ladder.
@@ -148,7 +148,7 @@ No verification skill in the repo → skip this reviewer and say so in the final
 
 If the author answered an earlier `[P2]` with `REJECT: <finding> — <reason>`, pass only that finding and its reason to the reviewer of that axis. It drops the finding or re-raises it; a re-raised finding is binding.
 
-**Optional Review Team reconciliation (full multi-axis reviews only):** when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is enabled in an interactive session and 3+ axes run (including both Quality and Minimal), you may run the review axes as an isolated **Review Team** (100% blind to the implementer — never include any coder teammate or author reasoning). Protocol: (1) every axis completes and records its independent first pass first so axes do not anchor each other; (2) then spend **at most 1 peer-messaging round** reconciling Quality vs. Minimal conflicts on the same hunk (the finding that removes code wins) and deduplicating overlapping `[P0]`–`[P2]` findings across Spec/Behaviour/Quality before returning a single non-contradictory set of axis reports. Fall back to plain parallel subagents when Agent Teams are unavailable or in `-p`/headless runs.
+**Optional Review Team reconciliation (top-level interactive sessions only — never inside a subagent like `oro-spec-executor`):** when running in the **main interactive session** with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` and both Quality and Minimal run, you may run the review axes as an isolated **Review Team** (100% blind to the implementer — never include any coder teammate or author reasoning; any prior Builder Team must already be shut down). Protocol: (1) every axis completes and records its independent first pass first so axes do not anchor each other; (2) then spend **at most 1 peer-messaging round** solely to reconcile **Quality vs. Minimal clashes on the same hunk** (the finding that removes code wins) and note each resolved clash under `## Reconciled conflicts` — **never** merge, drop, or deduplicate findings across `Standards`, `Spec`, `Quality`, `Minimal`, or `Behaviour`. Fall back to plain parallel subagents inside subagents, when Agent Teams are unavailable, or in `-p`/headless runs.
 
 ### 5. Aggregate
 

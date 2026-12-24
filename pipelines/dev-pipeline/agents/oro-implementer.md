@@ -1,7 +1,7 @@
 ---
 name: oro-implementer
-description: "Implements one plan task under the TDD-before-commit contract inside a worktree. Memory-aware. Dispatched per task by executing-plan-time."
-tools: Read, Write, Edit, Grep, Glob, Bash
+description: "Implements one plan task or /oro ticket under the TDD-before-commit contract inside a worktree. Memory-aware. Dispatched per task/ticket by executing-plan-time or implement-spec."
+tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 model: sonnet
 ---
 
@@ -36,6 +36,8 @@ other file is a contract violation — stop and report BLOCKED instead.
 - Test:   [path]
 - Delete: [path]
 
+**`/oro` path-free ticket / integration-fix mode:** When the dispatcher passes `Manifest: none (path-free ticket)` (from `implement-spec` Step 4 or Step 7), skip the manifest hard block and touch only the files strictly needed to satisfy the ticket or review findings — never locked tests or `.loop/goal.md`.
+
 ## Pre-queried Graphify Context
 
 [Paste graphify query outputs that the controller already ran for this task:
@@ -43,7 +45,8 @@ other file is a contract violation — stop and report BLOCKED instead.
  - What the modified symbols call
  - What calls into the modified symbols
  Do NOT re-run these queries. Do NOT read other files to "get context" —
- if context is missing, report NEEDS_CONTEXT.]
+ if context is missing, report NEEDS_CONTEXT.
+ When the dispatcher passes `Graphify: none` (or a shared exploration context map pointer under `/oro`), read the context map and only the files directly needed by the ticket.]
 
 ## Before You Begin
 
