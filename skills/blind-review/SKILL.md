@@ -8,7 +8,7 @@ Two-axis review of the changes since a fixed point:
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating ticket / spec?
 
-Two more axes always run unless the caller asks for Standards and Spec only:
+Two more axes always run unless excluded by the caller's explicit axis list:
 
 - **Quality**: is this the simplest structure the change could have? It applies the `thermo-nuclear-code-quality-review` rubric.
 - **Minimal**: is every line needed? It applies the ponytail least-code ladder.
@@ -73,9 +73,13 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn the reviewers in parallel
 
-Issue the subagent calls together, in the foreground, under the blind rules above, and aggregate the reports they return.
+Issue the subagent calls together in parallel under the blind rules above, and aggregate the reports they return. Run them in the foreground for standalone/final reviews, or **in the background / inside a `Workflow` branch** when called per-ticket by a parallel orchestrator (`implement-spec`) so one ticket's review never stalls sibling frontier tickets.
 
-Both prompts include the severity scale, and the instruction to tag every finding with it:
+Callers may specify an explicit subset of axes (for example, `Standards, Spec` per ticket, or `Spec, Quality, Minimal, Behaviour` on an integration branch whose per-ticket Standards already passed). When no subset is specified, run all applicable axes.
+
+**Model pinning (quota discipline):** pin **Standards** and **Minimal** reviewers to `model: sonnet`; keep **Spec**, **Quality**, and **Behaviour** on `model: opus`.
+
+All prompts include the severity scale, and the instruction to tag every finding with it:
 
 - `[P0]` broken, unsafe, or a reward hack
 - `[P1]` wrong behaviour or a spec miss
@@ -84,13 +88,13 @@ Both prompts include the severity scale, and the instruction to tag every findin
 
 Bias toward code that is accepted, not perfect: a `[P3]` never blocks.
 
-**Standards reviewer prompt** should include:
+**Standards reviewer prompt** (`model: sonnet`) should include:
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the reviewer has no other access to it).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Tag every finding [P0]-[P3]. Under 400 words."
 
-**Spec reviewer prompt** should include:
+**Spec reviewer prompt** (`model: opus`) should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
@@ -99,7 +103,7 @@ Bias toward code that is accepted, not perfect: a `[P3]` never blocks.
 
 If the spec is missing, skip the Spec reviewer and note this in the final report.
 
-**Quality reviewer** runs unless the caller asked for the Standards and Spec axes only. Its prompt should include:
+**Quality reviewer** (`model: opus`) runs when included in the active axes (default: on). Its prompt should include:
 
 - Both diff commands and the commit list.
 - The path of the rubric: `thermo-nuclear-code-quality-review/SKILL.md`, in the same skills directory as this skill (`~/.claude/skills/`, or `.claude/skills/` for a project install). The reviewer reads the file; it cannot load that skill by name.
@@ -107,7 +111,7 @@ If the spec is missing, skip the Spec reviewer and note this in the final report
 
 The Standards reviewer keeps the documented standards and the smell baseline; the Quality reviewer owns structure. Do not merge their findings.
 
-**Minimal reviewer** runs unless the caller asked for the Standards and Spec axes only. Its prompt should include:
+**Minimal reviewer** (`model: sonnet`) runs when included in the active axes (default: on). Its prompt should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec (it decides what was asked for).
@@ -133,7 +137,7 @@ Never cut: validation at trust boundaries, error handling that prevents data los
 
 Quality and Minimal can pull apart: Quality may ask for a restructuring, Minimal for a smaller diff. Report both. Where they conflict on the same hunk, the finding that removes code wins; a restructuring that adds net code stands only if it names what it deletes.
 
-**Behaviour reviewer** runs only when `.claude/skills/verify-*/SKILL.md` exists, and not when the caller asked for the Standards and Spec axes only. Its prompt should include:
+**Behaviour reviewer** (`model: opus`) runs only when `.claude/skills/verify-*/SKILL.md` exists and Behaviour is in the active axes (default: on). Its prompt should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
@@ -144,9 +148,11 @@ No verification skill in the repo → skip this reviewer and say so in the final
 
 If the author answered an earlier `[P2]` with `REJECT: <finding> — <reason>`, pass only that finding and its reason to the reviewer of that axis. It drops the finding or re-raises it; a re-raised finding is binding.
 
+**Optional Review Team reconciliation (top-level interactive sessions only — never inside a subagent like `oro-spec-executor`):** when running in the **main interactive session** with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` and both Quality and Minimal run, you may run the review axes as an isolated **Review Team** (100% blind to the implementer — never include any coder teammate or author reasoning; any prior Builder Team must already be shut down). Protocol: (1) every axis completes and records its independent first pass first so axes do not anchor each other; (2) then spend **at most 1 peer-messaging round** solely to reconcile **Quality vs. Minimal clashes on the same hunk** (the finding that removes code wins) and note each resolved clash under `## Reconciled conflicts` — **never** merge, drop, or deduplicate findings across `Standards`, `Spec`, `Quality`, `Minimal`, or `Behaviour`. Fall back to plain parallel subagents inside subagents, when Agent Teams are unavailable, or in `-p`/headless runs.
+
 ### 5. Aggregate
 
-Present the reports under `## Standards`, `## Spec`, `## Quality`, `## Minimal` and (when it ran) `## Behaviour` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why two axes_).
+Present the reports under `## Standards`, `## Spec`, `## Quality`, `## Minimal` and (when it ran) `## Behaviour` headings, verbatim or lightly cleaned (omitting axes explicitly excluded by the caller). Do **not** merge or rerank findings across axes, because the axes are deliberately separate (see _Why two axes_); when Review Team reconciliation ran, append a brief `## Reconciled conflicts` note naming any Quality/Minimal clash resolved.
 
 End with:
 
