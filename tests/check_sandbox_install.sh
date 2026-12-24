@@ -29,7 +29,7 @@ HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" >/dev/null
 for skill in project-time brainstorming-time writing-plans-time executing-plan-time caveman loop-kernel $(ls "$REPO/skills"); do
   [ -e "$SB/.claude/skills/$skill/SKILL.md" ] || fail "skill $skill missing"
 done
-for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-judge oro-distiller oro-critic; do
+for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-spec-executor oro-judge oro-distiller oro-critic; do
   [ -e "$SB/.claude/agents/$agent.md" ] || fail "agent $agent missing"
 done
 for cmd in ship dev fix babysit oro oro-help; do
@@ -59,6 +59,7 @@ HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" --uninstall >/dev/null
 
 [ ! -e "$SB/.claude/skills/caveman" ] || fail "uninstall left skills"
 [ ! -e "$SB/.claude/agents/oro-planner.md" ] || fail "uninstall left agents"
+[ ! -e "$SB/.claude/agents/oro-spec-executor.md" ] || fail "uninstall left oro-spec-executor"
 [ ! -e "$SB/.claude/commands/ship.md" ] || fail "uninstall left commands"
 [ ! -e "$SB/.claude/memory-protocol.md" ] || fail "uninstall left memory-protocol"
 [ ! -e "$SB/.claude/caveman-hook.sh" ] || fail "uninstall left hook scripts"

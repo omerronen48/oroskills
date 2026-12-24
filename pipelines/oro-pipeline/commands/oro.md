@@ -33,25 +33,22 @@ Run the oro flow for: $ARGUMENTS
 
 5. **Goal.** Write `.loop/goal.md` from the spec (§1): end state, at least one Behavior check, a rubric. Run `oro-critic` over the goal, spec and tickets (max 2 rounds; a blocking gap is fixed in the spec or ticket it names). Freeze: `touch .loop/active .loop/auto`.
 
-6. **Build.** Call "implement-spec". It already carries the kernel's integrity rules; hold it to them:
-   - per ticket: `oro-tester` writes the tests and shows them red → commit → lock (§8) → a fresh implementer makes them pass → `test-guard.sh` → "blind-review" against the ticket;
-   - pass each implementer the `lessons-for.sh` output for the files its ticket touches (§1);
-   - a retry is a fresh implementer that opens with a `## Diagnosis` (§4); 3 attempts per ticket, then the ticket is parked and the tickets it does not block carry on;
-   - append every metric and review finding to `.loop/findings.md`;
-   - **bug path:** no worktree fan-out. On a `fix/<slug>` branch, `oro-tester` turns the diagnosis loop into a regression test and shows it red → commit → lock → `oro-coder` fixes the cause → `test-guard.sh` → "blind-review" against the diagnosis. Same 3-attempt cap.
+6. **Build & Verify (isolated context).** Dispatch the `oro-spec-executor` subagent with: mode (`spec` or `bug`), the spec/diagnosis pointer, open tickets, `.loop/goal.md`, default branch, base SHA, and `--climb` if passed. Execution and verification run in that subagent's fresh context so this interactive session stays lean. Await its ≤15-line summary.
+   - Inside `oro-spec-executor`, Build runs "implement-spec" (locked tests from `oro-tester` → `oro-implementer` on `sonnet`, escalating to `opus` on attempt 3 → `test-guard.sh` → `blind-review`, 3-attempt cap, lessons from `lessons-for.sh`; bug path runs single-branch `fix/<slug>` with `oro-tester` → `oro-coder` → `blind-review`).
+   - Verify runs `.loop/goal.md` Done-criteria + `test-guard.sh <base>` when our pre-push hook is installed (so step 9's push does not run `.factory/checks` twice; full `factory-check.sh <base> .loop/goal.md` runs here only when no pre-push hook is installed), then `mutate-check.sh` (§2 step 3) when its condition holds, and Climb (§5) only when `--climb` was passed.
 
-7. **Verify.** On the integration branch run `bash ~/.claude/skills/loop-kernel/factory-check.sh <base> .loop/goal.md` (§2). Red → one fresh implementer with the `FAIL:` blocks, then re-run (same cap). Then mutate-check when its condition holds (§2 step 3). Climb (§5) runs only when `--climb` was passed.
+7. **Docs sync.** Read `git diff <base>..HEAD` on the integration branch against `GLOSSARY.md` and the ADRs (locations in `docs/agents/domain.md`). Call "domain-modeling" for every term the code introduced or renamed and every hard-to-reverse decision made during the build that they do not record. Commit the updates on the same branch: `docs: sync glossary and ADRs`. Nothing to record → no commit.
 
-8. **Docs sync.** Read `git diff <base>..HEAD` against `GLOSSARY.md` and the ADRs (locations in `docs/agents/domain.md`). Call "domain-modeling" for every term the code introduced or renamed and every hard-to-reverse decision made during the build that they do not record. Commit the updates on the same branch: `docs: sync glossary and ADRs`. Nothing to record → no commit.
+8. **Distill** (§6): the history line always, with `pipeline` = `oro`; the distiller only when the run produced findings. Proposals are listed, never applied. Then `rm -f .loop/active .loop/auto`.
 
-9. **Distill** (§6): the history line always, with `pipeline` = `oro`; the distiller only when the run produced findings. Proposals are listed, never applied. Then `rm -f .loop/active .loop/auto`.
+9. **PR.** Only when no `[P0]`–`[P2]` finding is open on a built ticket: push the branch (the pre-push hook runs `.factory/checks` + `test-guard.sh`; a blocked push is fixed test-first and retried, never `--no-verify`), write the body with the "pr" skill, and open the PR against the default branch — or mark the draft PR "implement-spec" opened as ready. Use `gh api` as written in `~/.claude/skills/loop-kernel/github.md`, never `gh pr`. The body lists parked tickets and closes the spec and the built tickets. No tracker auth → leave the branch and say so. Nothing built green → no PR.
 
-10. **PR.** Only when no `[P0]`–`[P2]` finding is open on a built ticket: push the branch (a push blocked by the pre-push hook is fixed test-first and retried, never `--no-verify`), write the body with the "pr" skill, and open the PR against the default branch — or mark the draft PR "implement-spec" opened as ready. Use `gh api` as written in `~/.claude/skills/loop-kernel/github.md`, never `gh pr`. The body lists parked tickets and closes the spec and the built tickets. No tracker auth → leave the branch and say so. Nothing built green → no PR.
+10. **Initial report (before waiting on babysit).** Immediately after the PR is opened, report to me and post the same as a PR comment: the PR link, tickets built, tickets parked with their last findings, every `[auto]` decision, every `[reward-hack]` finding, the glossary and ADR changes, lessons added, and the distiller's proposals so I don't wait on `/babysit` to review them.
 
 11. **Babysit.** Run `/babysit <PR>` until the PR is quiet.
 
 12. **Retro.** Call "retro" for this session, telling it the run is unattended: it reads the session and the kernel's records (findings, lessons, history, the human PR comments `/babysit` just recorded, the distiller's proposals), appends its candidates to `.dev/memory/retro.md` and applies none.
 
-13. **Report**, and post the same as a PR comment: the PR link, tickets built, tickets parked with their last findings, every `[auto]` decision, every `[reward-hack]` finding, the glossary and ADR changes, lessons added, and the distiller's and retro's proposals for me to approve or reject. **Do not merge.**
+13. **Final wrap-up.** Report the `/babysit` outcome and any new `retro` proposals (deduplicated against the distiller proposals already shown in step 10) for me to approve or reject. **Do not merge.**
 
 Re-invoking `/oro` on a spec whose tickets are partly closed builds only the open ones.

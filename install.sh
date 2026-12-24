@@ -34,6 +34,7 @@ FIX_COMMANDS=(fix)
 # The review pipeline (post-PR babysitting) also reuses the ship agents.
 REVIEW_COMMANDS=(babysit)
 # The oro pipeline: one front door over the oro flow skills, reusing the ship and dev agents.
+ORO_AGENTS=(oro-spec-executor)
 ORO_COMMANDS=(oro oro-help)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -240,7 +241,7 @@ uninstall() {
   echo "Uninstalling oroskills from $BASE_DIR"
   local item tmp
   for item in "${SKILLS[@]}"; do rm -rf "$SKILLS_DIR/$item"; done
-  for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
+  for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${ORO_AGENTS[@]}" "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
   for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}" "${ORO_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
   rm -f "$HOOK_DEST" "$STATE_DEST" "$GOAL_STOP_DEST" "$GUARD_DEST" "$BASE_DIR/memory-protocol.md" "$MODE_FILE"
   rm -f "$BASE_DIR/dev-resume-guard.sh" "$BASE_DIR/dev-auto-repos" "$BASE_DIR/oro-usage.json"
@@ -326,6 +327,10 @@ done
 
 for command in "${REVIEW_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/review-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
+done
+
+for agent in "${ORO_AGENTS[@]}"; do
+  install_item "$SCRIPT_DIR/pipelines/oro-pipeline/agents/$agent.md" "$AGENTS_DIR/$agent.md" "agent:$agent"
 done
 
 for command in "${ORO_COMMANDS[@]}"; do

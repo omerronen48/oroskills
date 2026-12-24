@@ -109,9 +109,9 @@ Run `/setup-oro-skills` once per repo first: it records the issue tracker (GitHu
 2. **Run it with you.** This part is interactive. `wayfinder` resolves one decision per session, so re-run `/oro` until its map is clear.
 3. **Say go.** Everything after is unattended.
 4. **Plan:** `to-spec` → `to-tickets`, then a frozen `.loop/goal.md` checked by `oro-critic`. The bug path skips this.
-5. **Build:** `implement-spec`. Per ticket: locked tests from `oro-tester` → implementer → test-guard → `blind-review`. 3 attempts, then the ticket is parked and the rest carry on.
-6. **Wrap up:** full factory check, a docs sync that updates `GLOSSARY.md` and ADRs from the diff, the distiller, the PR, `/babysit`, then `retro`.
-7. **Report:** the PR, parked tickets, and the distiller's and retro's proposals for you to approve. Never merges.
+5. **Build & Verify:** `oro-spec-executor` runs `implement-spec` and verification in an isolated context (keeping the main session lean). Per ticket: locked tests from `oro-tester` → `oro-implementer` (`sonnet`, `opus` on attempt 3) → `test-guard.sh` → `blind-review` (with `Workflow` script orchestration when available, optional Builder Team for coupled interactive specs). 3 attempts, then the ticket is parked and the rest carry on.
+6. **Wrap up:** docs sync (`GLOSSARY.md` and ADRs from the diff), the distiller, push (the pre-push hook runs `.factory/checks` + `test-guard.sh`) and open the PR, post the **initial report** right away, then run `/babysit` and `retro`.
+7. **Report:** the PR, parked tickets, and the distiller's proposals immediately on PR open, followed by the `/babysit` outcome and `retro` proposals once quiet. Never merges.
 
 `--climb` adds the final hill-climb; it is off otherwise.
 
@@ -255,6 +255,7 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
   fix-pipeline/
     commands/  fix.md          # reuses ship-pipeline's oro-coder/tester/reviewer
   oro-pipeline/
+    agents/    oro-spec-executor.md                 # isolates /oro Build + Verify from the main session
     commands/  oro.md          # front door over the flow skills; reuses ship + dev agents
                oro-help.md     # prints the diagram and when to use what
   review-pipeline/

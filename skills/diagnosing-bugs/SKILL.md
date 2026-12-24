@@ -111,6 +111,8 @@ Tool preference:
 
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
+**Optional Agent Team (competing hypotheses):** when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is enabled in an interactive session and Phase 3 produced 2–3 strong independent hypotheses, you may spawn 2–3 investigator teammates — one per top hypothesis, read/probe-focused — to test their predictions in parallel against the Phase 1 feedback loop. Give each teammate its own `[DEBUG-<id>]` tag (or isolated probe script) and have them peer-message evidence to falsify competing theories quickly, reporting the winning root cause back to the lead. Teammates investigate only; never write the fix inside the team, and clean up every `[DEBUG-...]` probe before Phase 5. Fall back to serial single-variable probing when Agent Teams are unavailable or when probes mutate shared state.
+
 ## Phase 5: Fix + regression test
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
