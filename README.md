@@ -8,7 +8,7 @@ Claude Code skills and commands that take work from **idea → spec → plan →
 
 - **The oro flow:** `/oro` — pick an on-ramp, finish it interactively, then it runs unattended to a PR: `grill-with-docs` → `to-spec` → `to-tickets` → `implement-spec` → `pr` → `retro`.
 - **The classic chain (4 skills):** `project-time` → `brainstorming-time` → `writing-plans-time` → `executing-plan-time`.
-- **6 commands:** `/oro-help` (what to run when, with a diagram), `/oro` (the front door), `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop).
+- **7 commands:** `/oro-help` (what to run when, with a diagram), `/oro` (the front door), `/fix` (bugs, small fixes), `/ship` (one small feature), `/dev` (a whole roadmap), `/babysit` (post-PR loop), `/slop-audit` (find and remove LLM junk).
 - **Every door ends the same way:** a PR is opened, `/babysit` handles review comments and CI until the PR is quiet, and you get a notification. Nothing is ever merged for you.
 - **One shared contract** under all of it (`loop-kernel`): tests written first and locked, blind review, 3 attempts, lessons carried forward.
 - **Session defaults:** caveman mode, an emoji statusline, and the ponytail minimal-code plugin.
@@ -31,7 +31,7 @@ Flags:
 | `--refresh` | Re-link new files + re-copy hook scripts (skips statusline); used by the post-merge hook |
 | `--uninstall` | Remove everything `install.sh` added (skills, agents, commands, hooks, statusline); the ponytail plugin is left as-is |
 
-What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/oro-help` `/ship` `/fix` `/dev` `/babysit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
+What it installs: skills → `~/.claude/skills/`, `oro-*` pipeline agents → `~/.claude/agents/`, the `/oro` `/oro-help` `/ship` `/fix` `/dev` `/babysit` `/slop-audit` commands → `~/.claude/commands/`, the caveman + statusline session hooks, and the ponytail plugin. Project install swaps `~/.claude/` for `<project>/.claude/`.
 
 - **Changes apply live** — symlinked files take effect with no reinstall. A `post-merge` git hook re-runs `install.sh --refresh` on every `git pull` to wire newly-added files (skips statusline; won't clobber a non-oroskills hook).
 - Verify: `ls ~/.claude/skills/` and `ls ~/.claude/commands/`, then restart Claude Code.
@@ -130,6 +130,7 @@ Not sure which to run? `/oro-help` prints a flow diagram and when to use each co
 | One small self-contained feature | `/ship` | planner→tester→coder→reviewer on a `ship/<slug>` branch (fast lane: tests-first, no worktree) |
 | Feature worth a spec + plan | chain: `brainstorming-time` → `writing-plans-time` → `executing-plan-time` | worktree, parallel waves, TDD-before-commit, per-task review |
 | New project / multi-feature roadmap | `project-time`, then `/dev` | roadmap loop; `--auto` for unattended runs |
+| Codebase feels padded with LLM junk | `/slop-audit [path]` | three independent auditors, behaviour locked by tests, confirmed slop removed, one PR |
 | Open PR has red CI / review comments | `/babysit` (runs automatically after every pipeline PR) | loops until bots are quiet + CI green: fix-and-push or push back, then notifies you |
 
 Every door stops before merge — a human merges, always. Every PR a pipeline opens is then handed to `/babysit`, which works the review feedback until the PR is quiet and notifies you for that decision.
@@ -259,6 +260,8 @@ pipelines/                # agents install namespaced (oro-*) to avoid collision
                oro-help.md     # prints the diagram and when to use what
   review-pipeline/
     commands/  babysit.md      # post-PR lane; reuses ship-pipeline's agents
+  slop-pipeline/
+    commands/  slop-audit.md   # cleanup lane; reuses ship-pipeline's oro-tester/coder
   dev-pipeline/
     agents/    oro-implementer.md  oro-task-reviewer.md  oro-phase-executor.md
                oro-critic.md  oro-judge.md  oro-distiller.md   # loop-kernel agents

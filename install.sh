@@ -35,6 +35,8 @@ FIX_COMMANDS=(fix)
 REVIEW_COMMANDS=(babysit)
 # The oro pipeline: one front door over the oro flow skills, reusing the ship and dev agents.
 ORO_COMMANDS=(oro oro-help)
+# The slop pipeline (audit and remove LLM junk) reuses the ship agents.
+SLOP_COMMANDS=(slop-audit)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SCOPE="global"
@@ -241,7 +243,7 @@ uninstall() {
   local item tmp
   for item in "${SKILLS[@]}"; do rm -rf "$SKILLS_DIR/$item"; done
   for item in "${AGENTS[@]}" "${DEV_AGENTS[@]}" "${RETIRED_AGENTS[@]}"; do rm -f "$AGENTS_DIR/$item.md"; done
-  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}" "${ORO_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
+  for item in "${COMMANDS[@]}" "${DEV_COMMANDS[@]}" "${RETIRED_COMMANDS[@]}" "${FIX_COMMANDS[@]}" "${REVIEW_COMMANDS[@]}" "${ORO_COMMANDS[@]}" "${SLOP_COMMANDS[@]}"; do rm -f "$COMMANDS_DIR/$item.md"; done
   rm -f "$HOOK_DEST" "$STATE_DEST" "$GOAL_STOP_DEST" "$GUARD_DEST" "$BASE_DIR/memory-protocol.md" "$MODE_FILE"
   rm -f "$BASE_DIR/dev-resume-guard.sh" "$BASE_DIR/dev-auto-repos" "$BASE_DIR/oro-usage.json"
   # Drop the resume-guard crontab line only if present (no-op otherwise, so a
@@ -332,6 +334,10 @@ for command in "${ORO_COMMANDS[@]}"; do
   install_item "$SCRIPT_DIR/pipelines/oro-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
 done
 
+for command in "${SLOP_COMMANDS[@]}"; do
+  install_item "$SCRIPT_DIR/pipelines/slop-pipeline/commands/$command.md" "$COMMANDS_DIR/$command.md" "command:/$command"
+done
+
 # Remove dangling symlinks that point into this repo (left behind by renames).
 for dir in "$SKILLS_DIR" "$AGENTS_DIR" "$COMMANDS_DIR"; do
   for link in "$dir"/*; do
@@ -383,5 +389,5 @@ else
   install_ponytail
 
   echo
-  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/oro, /oro-help, /ship, /fix, /dev, /babysit), caveman default, and ponytail."
+  echo "Done. Restart Claude Code (or start a new session) to pick up the skills, agents, commands (/oro, /oro-help, /ship, /fix, /dev, /babysit, /slop-audit), caveman default, and ponytail."
 fi

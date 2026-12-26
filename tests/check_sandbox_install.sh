@@ -32,7 +32,7 @@ done
 for agent in oro-planner oro-coder oro-tester oro-reviewer oro-implementer oro-task-reviewer oro-phase-executor oro-judge oro-distiller oro-critic; do
   [ -e "$SB/.claude/agents/$agent.md" ] || fail "agent $agent missing"
 done
-for cmd in ship dev fix babysit oro oro-help; do
+for cmd in ship dev fix babysit oro oro-help slop-audit; do
   [ -e "$SB/.claude/commands/$cmd.md" ] || fail "command $cmd missing"
 done
 for old in commands/loop-worker.md commands/loop-manager.md commands/address-review.md agents/oro-triager.md; do
@@ -67,6 +67,7 @@ HOME="$SB" PATH="$SB/bin:$PATH" "$SB/repo/install.sh" --uninstall >/dev/null
 [ ! -e "$SB/.claude/guard-edits.sh" ] || fail "guard-edits.sh not removed"
 [ ! -e "$SB/.claude/commands/babysit.md" ] || fail "babysit command not removed"
 [ ! -e "$SB/.claude/commands/oro.md" ] || fail "oro command not removed"
+[ ! -e "$SB/.claude/commands/slop-audit.md" ] || fail "slop-audit command not removed"
 [ -z "$(ls "$SB/.claude/skills")" ] || fail "uninstall left skills: $(ls "$SB/.claude/skills")"
 command -v jq >/dev/null && {
   [ "$(jq -r '[.hooks[]?[]?.hooks[]?.command] | length' "$SB/.claude/settings.json")" = "0" ] || fail "uninstall left hook entries"

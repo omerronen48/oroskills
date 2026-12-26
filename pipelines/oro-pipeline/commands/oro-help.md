@@ -46,6 +46,7 @@ Rules:
 - **`/oro [--climb] [idea, bug, map or issue]`** — anything bigger, or anything that starts unclear. The default when unsure. You pick an on-ramp, finish it, say go once, and it runs unattended to a PR.
 - **`/dev [--auto] [--climb] [--import <roadmap>] <project direction>`** — a multi-phase roadmap on the classic chain. `--auto` runs unattended and parks irreversible decisions.
 - **`/babysit [<PR> ...] [--once]`** — works review comments, failing CI and conflicts on a PR until it is quiet, then notifies you. Every pipeline ends with it. Never merges.
+- **`/slop-audit [path]`** — three independent auditors find code that can be deleted with no change in behaviour; tests lock the behaviour, the slop is removed, one PR. Never merges.
 - **`/oro-help [name]`** — this page, or one item of it.
 
 `--climb` adds a final hill-climb by three blind judges; it is off otherwise.
